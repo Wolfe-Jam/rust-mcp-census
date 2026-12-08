@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write  # assign the PR, so the Monday PR notifies the owner
 
 jobs:
   census:
@@ -35,5 +36,8 @@ jobs:
           git push -f origin "census/$date"
           # Then on the PR: "Approve workflows to run" (its required actionlint
           # check waits for a maintainer), then squash and merge.
+          # Assigned to the owner with a review request, so GitHub notifies
+          # (email and inbox) on Monday morning: the reminder to merge.
           gh pr create --base main --head "census/$date" --title "Census: $date" \
+            --assignee "$GITHUB_REPOSITORY_OWNER" --reviewer "$GITHUB_REPOSITORY_OWNER" \
             --body "$(cat summary.txt). Merge to publish this week's count."
