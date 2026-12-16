@@ -134,7 +134,8 @@ def readme(snap):
     by_month = collections.Counter(r["first_cargo"][:7] for r in rows)
     by_week = collections.Counter(week_start(r["first_cargo"]) for r in rows)
     # One owner per GitHub account (logins are case-insensitive). A repo whose lookup failed still names its
-    # account in the URL; only a server with no GitHub repo falls back to its registry namespace.
+    # account in the URL; only a server with no GitHub repo falls back to its registry namespace, also folded
+    # to lower case. "Wasn't found" is what was checked: the repo, not the account.
     owner_type, unfound = {}, set()
     for r in rows:
         gh_owner = re.match(r"https://github\.com/([^/]+)/", r["repo"] or "")
@@ -159,7 +160,7 @@ def readme(snap):
            f"- **{n}** active servers list a cargo package, out of {snap['registry_active']:,} active servers in the registry ({snap['registry_servers']:,} entries, deprecated included)."
            + (f" {len(deprecated)} more cargo servers are deprecated." if deprecated else ""),
            f"- **{len(owners)}** owners: {people} people and {orgs} organisations on GitHub"
-           + (f", {len(unfound)} GitHub account{'s' * (len(unfound) != 1)} no longer found" if unfound else "")
+           + (f", {len(unfound)} whose GitHub repo wasn't found" if unfound else "")
            + (f", {elsewhere} elsewhere." if elsewhere else "."),
            f"- Cargo has been accepted in production since registry v1.8.0 ({snap['cargo_live']}). The first cargo server arrived on {first}; the latest on {last} ({days} days).",
            f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",

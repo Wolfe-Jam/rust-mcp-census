@@ -5,7 +5,7 @@ Every server in the official [MCP Registry](https://registry.modelcontextprotoco
 ## 14 December 2026: 210 servers
 
 - **210** active servers list a cargo package, out of 90,915 active servers in the registry (92,309 entries, deprecated included). 2 more cargo servers are deprecated.
-- **164** owners: 102 people and 58 organisations on GitHub, 1 GitHub account no longer found, 3 elsewhere.
+- **164** owners: 102 people and 58 organisations on GitHub, 1 whose GitHub repo wasn't found, 3 elsewhere.
 - Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-14 (154 days).
 - **+15** new last week (2026-12-06 to 2026-12-12).
 
