@@ -60,20 +60,25 @@ def first_cargo_date(name):
     return min(x for x in dates if x)
 
 
-GITHUB_URL = re.compile(r"(?:git\+)?https?://(?:www\.)?github\.com/([^/#?\s]+)(?:/([^/#?\s]+))?", re.I)
+GITHUB_URL = re.compile(r"(?:git\+)?https?://(?:www\.)?github\.com/([\w.-]+)(?:/([\w.-]+))?", re.I)
 
 
 def github_account(url):
-    """The account and repo a GitHub URL names, in any common shape; ("", "") for anything else."""
+    """The account and repo a GitHub URL names, in any https shape; ("", "") for anything else."""
     m = GITHUB_URL.match((url or "").strip())
-    return (m[1], (m[2] or "").removesuffix(".git")) if m else ("", "")
+    if not m or m[1] in (".", ".."):
+        return "", ""
+    repo = (m[2] or "").removesuffix(".git")
+    return m[1], "" if repo in ("", ".", "..") else repo
 
 
 def gh_api(path, jq):
-    """(output, status): status is "ok", "missing" (HTTP 404) or "failed" (anything else)."""
+    """(fields, status): status is "ok", "missing" (HTTP 404) or "failed" (anything else, a reply of the
+    wrong shape included)."""
     r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True)
-    if r.returncode == 0:
-        return r.stdout.strip(), "ok"
+    fields = r.stdout.strip().split("\t")
+    if r.returncode == 0 and all(fields) and len(fields) == jq.count(",") + 1:
+        return fields, "ok"
     return "", "missing" if "HTTP 404" in r.stderr else "failed"
 
 
@@ -88,13 +93,13 @@ def github_info(repo_url):
     if repo:
         out, status = gh_api(f"repos/{account}/{repo}", "[.owner.login,.owner.type,.stargazers_count]|@tsv")
         if status == "ok":
-            owner, otype, stars = out.split("\t")
+            owner, otype, stars = out
             return owner, otype, int(stars), "repo"
         if status == "failed":
             return "", "", "", "skipped"
     out, status = gh_api(f"users/{account}", "[.login,.type]|@tsv")
     if status == "ok":
-        owner, otype = out.split("\t")
+        owner, otype = out
         return owner, otype, "", "account"
     return "", "", "", "missing" if status == "missing" else "skipped"
 
