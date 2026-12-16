@@ -112,9 +112,10 @@ def cell(text):
     return str(text).replace("|", "/").replace("\n", " ")
 
 
-def monday(date):
+def week_start(date):
+    """The Sunday that starts the week (Sunday to Saturday) holding this date."""
     d = datetime.date.fromisoformat(date)
-    return (d - datetime.timedelta(days=d.weekday())).isoformat()
+    return (d - datetime.timedelta(days=(d.weekday() + 1) % 7)).isoformat()
 
 
 def pkgs(packages):
@@ -126,12 +127,12 @@ def readme(snap):
     rows = [r for r in snap["servers"] if r.get("status", "active") == "active"]
     n = len(rows)
     today = datetime.date.fromisoformat(snap["date"])
-    # The last complete week (Monday to Sunday), the same weeks as the "By week" table.
-    week_start = datetime.date.fromisoformat(monday(snap["date"])) - datetime.timedelta(days=7)
-    week_end = week_start + datetime.timedelta(days=6)
-    in_week = lambda r: week_start.isoformat() <= r["first_cargo"] <= week_end.isoformat()
+    # The last complete week (Sunday to Saturday), the same weeks as the "By week" table.
+    last_start = datetime.date.fromisoformat(week_start(snap["date"])) - datetime.timedelta(days=7)
+    last_end = last_start + datetime.timedelta(days=6)
+    in_week = lambda r: last_start.isoformat() <= r["first_cargo"] <= last_end.isoformat()
     by_month = collections.Counter(r["first_cargo"][:7] for r in rows)
-    by_week = collections.Counter(monday(r["first_cargo"]) for r in rows)
+    by_week = collections.Counter(week_start(r["first_cargo"]) for r in rows)
     owner_type = {}
     for r in rows:
         owner_type.setdefault(r["owner"] or r["name"].split("/")[0], r["owner_type"])
@@ -151,12 +152,12 @@ def readme(snap):
            + (f" {len(deprecated)} more cargo servers are deprecated." if deprecated else ""),
            f"- **{len(owners)}** owners: {people} people and {orgs} organisations on GitHub" + (f", {len(owners) - people - orgs} elsewhere." if len(owners) - people - orgs else "."),
            f"- Cargo has been accepted in production since registry v1.8.0 ({snap['cargo_live']}). The first cargo server arrived on {first}; the latest on {last} ({days} days).",
-           f"- **+{sum(in_week(r) for r in rows)}** new last week ({week_start} to {week_end}).", "",
-           "## By week", "", "Weeks start on Monday.", "", "| Week of | New | Total |", "|---|---|---|"]
+           f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",
+           "## By week", "", "Weeks run Sunday to Saturday.", "", "| Week of | New | Total |", "|---|---|---|"]
     total = 0
     for w in sorted(by_week):
         total += by_week[w]
-        out.append(f"| {w}{' (so far)' if w == monday(snap['date']) else ''} | {by_week[w]} | {total} |")
+        out.append(f"| {w}{' (so far)' if w == week_start(snap['date']) else ''} | {by_week[w]} | {total} |")
     out += ["", "## By month", "", "| Month | New | Total |", "|---|---|---|"]
     total = 0
     for m in sorted(by_month):
@@ -186,7 +187,7 @@ def readme(snap):
             "- **What it does** is each author's own description from the registry, unedited.",
             "- **Stars** are shown, not ranked. Nothing here judges a server.",
             f"- **Data:** [`data/{snap['date']}.json`](data/{snap['date']}.json) and [`data/{snap['date']}.csv`](data/{snap['date']}.csv). One snapshot per day; earlier days are never overwritten.",
-            "- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Mondays, 06:00 UTC, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.",
+            "- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.",
             "- Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).", "",
             "## Background", "",
             "[An MCP Story about Rust](https://wolfejam.dev/blog/rust-mcp-story): how cargo got into the registry.", ""]

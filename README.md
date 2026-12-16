@@ -7,37 +7,37 @@ Every server in the official [MCP Registry](https://registry.modelcontextprotoco
 - **210** active servers list a cargo package, out of 90,915 active servers in the registry (92,309 entries, deprecated included). 2 more cargo servers are deprecated.
 - **165** owners: 102 people and 58 organisations on GitHub, 5 elsewhere.
 - Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-14 (154 days).
-- **+14** new last week (2026-12-07 to 2026-12-13).
+- **+15** new last week (2026-12-06 to 2026-12-12).
 
 ## By week
 
-Weeks start on Monday.
+Weeks run Sunday to Saturday.
 
 | Week of | New | Total |
 |---|---|---|
-| 2026-07-13 | 9 | 9 |
-| 2026-07-20 | 1 | 10 |
-| 2026-07-27 | 7 | 17 |
-| 2026-08-03 | 7 | 24 |
-| 2026-08-10 | 2 | 26 |
-| 2026-08-17 | 4 | 30 |
-| 2026-08-24 | 5 | 35 |
-| 2026-08-31 | 6 | 41 |
-| 2026-09-07 | 7 | 48 |
-| 2026-09-14 | 6 | 54 |
-| 2026-09-21 | 7 | 61 |
-| 2026-09-28 | 7 | 68 |
-| 2026-10-05 | 5 | 73 |
-| 2026-10-12 | 13 | 86 |
-| 2026-10-19 | 10 | 96 |
-| 2026-10-26 | 16 | 112 |
-| 2026-11-02 | 8 | 120 |
-| 2026-11-09 | 11 | 131 |
-| 2026-11-16 | 23 | 154 |
-| 2026-11-23 | 23 | 177 |
-| 2026-11-30 | 17 | 194 |
-| 2026-12-07 | 14 | 208 |
-| 2026-12-14 (so far) | 2 | 210 |
+| 2026-07-12 | 7 | 7 |
+| 2026-07-19 | 3 | 10 |
+| 2026-07-26 | 6 | 16 |
+| 2026-08-02 | 7 | 23 |
+| 2026-08-09 | 3 | 26 |
+| 2026-08-16 | 2 | 28 |
+| 2026-08-23 | 7 | 35 |
+| 2026-08-30 | 6 | 41 |
+| 2026-09-06 | 7 | 48 |
+| 2026-09-13 | 5 | 53 |
+| 2026-09-20 | 6 | 59 |
+| 2026-09-27 | 7 | 66 |
+| 2026-10-04 | 4 | 70 |
+| 2026-10-11 | 14 | 84 |
+| 2026-10-18 | 12 | 96 |
+| 2026-10-25 | 9 | 105 |
+| 2026-11-01 | 13 | 118 |
+| 2026-11-08 | 12 | 130 |
+| 2026-11-15 | 22 | 152 |
+| 2026-11-22 | 22 | 174 |
+| 2026-11-29 | 18 | 192 |
+| 2026-12-06 | 15 | 207 |
+| 2026-12-13 (so far) | 3 | 210 |
 
 ## By month
 
@@ -67,11 +67,10 @@ Weeks start on Monday.
 
 Many Rust MCP servers list another way (npm, an MCP bundle or a container) and don't appear here. This census counts servers that list a cargo package.
 
-## New last week (14)
+## New last week (15)
 
 | First cargo | Server | What it does |
 |---|---|---|
-| 2026-12-13 | [`io.github.codercor/takhrij`](https://github.com/codercor/takhrij) | Offline Rust linter for Quran & hadith quotations, citation bounds, and Mawdu'at advisories. |
 | 2026-12-12 | [`io.github.webxed/deps-watch`](https://github.com/webxed/deps-watch) | Dependency audit for 9 ecosystems over MCP: outdated versions, advisories, licenses, upgrade plans. |
 | 2026-12-12 | [`io.github.jmclaughlin724/ast-codemap`](https://github.com/jmclaughlin724/ast-codemap) | Local Rust AST import graph, blast radius, tests, CODEOWNERS & git co-changes for AI coding agents. |
 | 2026-12-12 | [`io.github.erratumxyz/laymark`](https://github.com/erratumxyz/laymark) | Recover an EVM contract's storage layout from bytecode, with the functions that read and write it. |
@@ -85,6 +84,8 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 2026-12-09 | [`io.github.Aeron/memlite-mcp`](https://github.com/Aeron/memlite-mcp) | Local-only MCP server and CLI for persistent, searchable agent memory. |
 | 2026-12-08 | [`io.github.spiritledsoftware/offrig`](https://github.com/spiritledsoftware/offrig) | Offload coding-agent builds and tests to snapshotted remote sandboxes from local git worktrees. |
 | 2026-12-08 | [`io.github.dylanler/cmm-rs`](https://github.com/dylanler/cmm-rs) | Local persistent memory for AI coding agents, with tools to remember and recall project context. |
+| 2026-12-06 | [`io.github.LEVOGNE/rusterpret`](https://github.com/LEVOGNE/rusterpret) | Write local Rust pages, read the compiler's diagnostics and run each change without a build step. |
+| 2026-12-06 | [`io.github.Clawdlinux/atticdb`](https://github.com/Clawdlinux/atticdb) | Local, durable memory for coding agents. Facts with revision history, turns, word and vector search. |
 
 ## All 210
 
@@ -316,7 +317,7 @@ Marked deprecated in the registry, so not counted above.
 - **What it does** is each author's own description from the registry, unedited.
 - **Stars** are shown, not ranked. Nothing here judges a server.
 - **Data:** [`data/2026-12-14.json`](data/2026-12-14.json) and [`data/2026-12-14.csv`](data/2026-12-14.csv). One snapshot per day; earlier days are never overwritten.
-- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Mondays, 06:00 UTC, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
+- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
 - Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).
 
 ## Background

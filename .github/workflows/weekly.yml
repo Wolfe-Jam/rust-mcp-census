@@ -2,13 +2,13 @@ name: Weekly census
 
 on:
   schedule:
-    - cron: "0 6 * * 1"  # Mondays, 06:00 UTC: last week (Monday to Sunday) is complete; the PR is ready for a Monday merge
+    - cron: "0 17 * * 0"  # Sundays, 17:00 UTC (noon EST): last week (Sunday to Saturday) is complete; the PR is ready for a Sunday merge
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
-  issues: write  # assign the PR, so the Monday PR notifies the owner
+  issues: write  # assign the PR, so the Sunday PR notifies the owner
 
 jobs:
   census:
@@ -37,7 +37,7 @@ jobs:
           # Then on the PR: "Approve workflows to run" (its required actionlint
           # check waits for a maintainer), then squash and merge.
           # Assigned to the owner with a review request, so GitHub notifies
-          # (email and inbox) on Monday morning: the reminder to merge.
+          # (email and inbox) on Sunday: the reminder to merge.
           gh pr create --base main --head "census/$date" --title "Census: $date" \
             --assignee "$GITHUB_REPOSITORY_OWNER" --reviewer "$GITHUB_REPOSITORY_OWNER" \
             --body "$(cat summary.txt). Merge to publish this week's count."
