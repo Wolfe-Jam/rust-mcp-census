@@ -5,7 +5,7 @@ Every server in the official [MCP Registry](https://registry.modelcontextprotoco
 ## 14 December 2026: 210 servers
 
 - **210** active servers list a cargo package, out of 90,915 active servers in the registry (92,309 entries, deprecated included). 2 more cargo servers are deprecated.
-- **165** owners: 102 people and 58 organisations on GitHub, 5 elsewhere.
+- **164** owners: 102 people and 58 organisations on GitHub, 1 GitHub account no longer found, 3 elsewhere.
 - Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-14 (154 days).
 - **+15** new last week (2026-12-06 to 2026-12-12).
 
@@ -312,12 +312,12 @@ Marked deprecated in the registry, so not counted above.
 ## Method
 
 - **Source:** the registry API (`/v0/servers?version=latest`, then `/v0/servers/{name}/versions` for the first version with a cargo package). Owner and stars from the GitHub API. Snapshot taken 2026-12-14.
-- **Counted:** active servers whose latest version lists a package with `registryType: cargo`. Servers that list only `npm`, `pypi`, `oci` or `mcpb` are not counted, whatever language they are written in. A server that listed cargo in an earlier version but not its latest is not counted.
+- **Counted:** active servers whose latest version lists a package with `registryType: cargo`. Servers that list only `npm`, `pypi`, `oci`, `mcpb` or `nuget` are not counted, whatever language they are written in. A server that listed cargo in an earlier version but not its latest is not counted.
 - **Dates** are the registry's `publishedAt`, in UTC.
 - **What it does** is each author's own description from the registry, unedited.
 - **Stars** are shown, not ranked. Nothing here judges a server.
 - **Data:** [`data/2026-12-14.json`](data/2026-12-14.json) and [`data/2026-12-14.csv`](data/2026-12-14.csv). One snapshot per day; earlier days are never overwritten.
-- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
+- **Run it yourself:** `python3 src/census.py` (Python 3.9+, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
 - Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).
 
 ## Background

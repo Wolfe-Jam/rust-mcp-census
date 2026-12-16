@@ -133,12 +133,20 @@ def readme(snap):
     in_week = lambda r: last_start.isoformat() <= r["first_cargo"] <= last_end.isoformat()
     by_month = collections.Counter(r["first_cargo"][:7] for r in rows)
     by_week = collections.Counter(week_start(r["first_cargo"]) for r in rows)
-    owner_type = {}
+    # One owner per GitHub account (logins are case-insensitive). A repo whose lookup failed still names its
+    # account in the URL; only a server with no GitHub repo falls back to its registry namespace.
+    owner_type, unfound = {}, set()
     for r in rows:
-        owner_type.setdefault(r["owner"] or r["name"].split("/")[0], r["owner_type"])
+        gh_owner = re.match(r"https://github\.com/([^/]+)/", r["repo"] or "")
+        key = (r["owner"] or (gh_owner[1] if gh_owner else r["name"].split("/")[0])).lower()
+        owner_type[key] = owner_type.get(key) or r["owner_type"]
+        if gh_owner and not r["owner"]:
+            unfound.add(key)
     owners = set(owner_type)
     people = sum(t == "User" for t in owner_type.values())
     orgs = sum(t == "Organization" for t in owner_type.values())
+    unfound = {k for k in unfound if not owner_type[k]}
+    elsewhere = len(owners) - people - orgs - len(unfound)
     first = rows[0]["first_cargo"]
     last = max(r["first_cargo"] for r in rows)
     days = (datetime.date.fromisoformat(last) - datetime.date.fromisoformat(snap["cargo_live"])).days
@@ -150,7 +158,9 @@ def readme(snap):
            f"## {day_label}: {n} servers", "",
            f"- **{n}** active servers list a cargo package, out of {snap['registry_active']:,} active servers in the registry ({snap['registry_servers']:,} entries, deprecated included)."
            + (f" {len(deprecated)} more cargo servers are deprecated." if deprecated else ""),
-           f"- **{len(owners)}** owners: {people} people and {orgs} organisations on GitHub" + (f", {len(owners) - people - orgs} elsewhere." if len(owners) - people - orgs else "."),
+           f"- **{len(owners)}** owners: {people} people and {orgs} organisations on GitHub"
+           + (f", {len(unfound)} GitHub account{'s' * (len(unfound) != 1)} no longer found" if unfound else "")
+           + (f", {elsewhere} elsewhere." if elsewhere else "."),
            f"- Cargo has been accepted in production since registry v1.8.0 ({snap['cargo_live']}). The first cargo server arrived on {first}; the latest on {last} ({days} days).",
            f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",
            "## By week", "", "Weeks run Sunday to Saturday.", "", "| Week of | New | Total |", "|---|---|---|"]
@@ -182,12 +192,12 @@ def readme(snap):
         out += [f"- `{r['name']}` (first cargo {r['first_cargo']})" for r in deprecated]
     out += ["", "## Method", "",
             f"- **Source:** the registry API (`/v0/servers?version=latest`, then `/v0/servers/{{name}}/versions` for the first version with a cargo package). Owner and stars from the GitHub API. Snapshot taken {snap['date']}.",
-            "- **Counted:** active servers whose latest version lists a package with `registryType: cargo`. Servers that list only `npm`, `pypi`, `oci` or `mcpb` are not counted, whatever language they are written in. A server that listed cargo in an earlier version but not its latest is not counted.",
+            "- **Counted:** active servers whose latest version lists a package with `registryType: cargo`. Servers that list only `npm`, `pypi`, `oci`, `mcpb` or `nuget` are not counted, whatever language they are written in. A server that listed cargo in an earlier version but not its latest is not counted.",
             "- **Dates** are the registry's `publishedAt`, in UTC.",
             "- **What it does** is each author's own description from the registry, unedited.",
             "- **Stars** are shown, not ranked. Nothing here judges a server.",
             f"- **Data:** [`data/{snap['date']}.json`](data/{snap['date']}.json) and [`data/{snap['date']}.csv`](data/{snap['date']}.csv). One snapshot per day; earlier days are never overwritten.",
-            "- **Run it yourself:** `python3 src/census.py` (Python 3, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.",
+            "- **Run it yourself:** `python3 src/census.py` (Python 3.9+, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.",
             "- Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).", "",
             "## Background", "",
             "[An MCP Story about Rust](https://wolfejam.dev/blog/rust-mcp-story): how cargo got into the registry.", ""]
