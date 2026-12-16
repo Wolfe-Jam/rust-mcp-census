@@ -60,17 +60,43 @@ def first_cargo_date(name):
     return min(x for x in dates if x)
 
 
+GITHUB_URL = re.compile(r"(?:git\+)?https?://(?:www\.)?github\.com/([^/#?\s]+)(?:/([^/#?\s]+))?", re.I)
+
+
+def github_account(url):
+    """The account and repo a GitHub URL names, in any common shape; ("", "") for anything else."""
+    m = GITHUB_URL.match((url or "").strip())
+    return (m[1], (m[2] or "").removesuffix(".git")) if m else ("", "")
+
+
+def gh_api(path, jq):
+    """(output, status): status is "ok", "missing" (HTTP 404) or "failed" (anything else)."""
+    r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True)
+    if r.returncode == 0:
+        return r.stdout.strip(), "ok"
+    return "", "missing" if "HTTP 404" in r.stderr else "failed"
+
+
 def github_info(repo_url):
-    m = re.match(r"https://github\.com/([^/]+)/([^/#?]+)", repo_url or "")
-    if not m or not shutil.which("gh"):
-        return "", "", ""
-    repo = m[2].removesuffix(".git")
-    r = subprocess.run(["gh", "api", f"repos/{m[1]}/{repo}", "--jq", "[.owner.login,.owner.type,.stargazers_count]|@tsv"],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        return "", "", ""
-    owner, otype, stars = r.stdout.strip().split("\t")
-    return owner, otype, int(stars)
+    """(owner, type, stars, lookup). lookup: "repo" (found) · "account" (repo gone, account found) ·
+    "missing" (GitHub answered 404 for both) · "skipped" (gh unavailable or failing) · "" (not a GitHub repo)."""
+    account, repo = github_account(repo_url)
+    if not account:
+        return "", "", "", ""
+    if not shutil.which("gh"):
+        return "", "", "", "skipped"
+    if repo:
+        out, status = gh_api(f"repos/{account}/{repo}", "[.owner.login,.owner.type,.stargazers_count]|@tsv")
+        if status == "ok":
+            owner, otype, stars = out.split("\t")
+            return owner, otype, int(stars), "repo"
+        if status == "failed":
+            return "", "", "", "skipped"
+    out, status = gh_api(f"users/{account}", "[.login,.type]|@tsv")
+    if status == "ok":
+        owner, otype = out.split("\t")
+        return owner, otype, "", "account"
+    return "", "", "", "missing" if status == "missing" else "skipped"
 
 
 def collect():
@@ -87,11 +113,11 @@ def collect():
             continue
         repo = (srv.get("repository") or {}).get("url", "")
         crate = next((p.get("identifier") for p in srv.get("packages") or [] if p.get("registryType") == "cargo"), "")
-        owner, otype, stars = github_info(repo)
+        owner, otype, stars, lookup = github_info(repo)
         rows.append({
             "name": srv["name"], "version": srv.get("version", ""), "status": status, "first_cargo": first_cargo_date(srv["name"]),
             "packages": "+".join(t), "crate": crate, "repo": repo,
-            "owner": owner, "owner_type": otype, "stars": stars,
+            "owner": owner, "owner_type": otype, "stars": stars, "github": lookup,
             "description": (srv.get("description") or "").strip(),
         })
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
@@ -133,21 +159,22 @@ def readme(snap):
     in_week = lambda r: last_start.isoformat() <= r["first_cargo"] <= last_end.isoformat()
     by_month = collections.Counter(r["first_cargo"][:7] for r in rows)
     by_week = collections.Counter(week_start(r["first_cargo"]) for r in rows)
-    # One owner per GitHub account (logins are case-insensitive). A repo whose lookup failed still names its
-    # account in the URL; only a server with no GitHub repo falls back to its registry namespace, also folded
-    # to lower case. "Wasn't found" is what was checked: the repo, not the account.
-    owner_type, unfound = {}, set()
+    # One owner per GitHub account (logins are case-insensitive). An owner GitHub didn't return is keyed by the
+    # account its repo URL names; only a server with no GitHub repo falls back to its registry namespace, also
+    # folded to lower case. A lookup that couldn't run (no gh, an API error) is "not looked up", never "not found".
+    owner_type, unfound, unchecked = {}, set(), set()
     for r in rows:
-        gh_owner = re.match(r"https://github\.com/([^/]+)/", r["repo"] or "")
-        key = (r["owner"] or (gh_owner[1] if gh_owner else r["name"].split("/")[0])).lower()
+        account = github_account(r["repo"])[0]
+        key = (r["owner"] or account or r["name"].split("/")[0]).lower()
         owner_type[key] = owner_type.get(key) or r["owner_type"]
-        if gh_owner and not r["owner"]:
-            unfound.add(key)
+        if account and not r["owner"]:
+            (unchecked if r.get("github") == "skipped" else unfound).add(key)
     owners = set(owner_type)
     people = sum(t == "User" for t in owner_type.values())
     orgs = sum(t == "Organization" for t in owner_type.values())
     unfound = {k for k in unfound if not owner_type[k]}
-    elsewhere = len(owners) - people - orgs - len(unfound)
+    unchecked = {k for k in unchecked - unfound if not owner_type[k]}
+    elsewhere = len(owners) - people - orgs - len(unfound) - len(unchecked)
     first = rows[0]["first_cargo"]
     last = max(r["first_cargo"] for r in rows)
     days = (datetime.date.fromisoformat(last) - datetime.date.fromisoformat(snap["cargo_live"])).days
@@ -161,6 +188,7 @@ def readme(snap):
            + (f" {len(deprecated)} more cargo servers are deprecated." if deprecated else ""),
            f"- **{len(owners)}** owners: {people} people and {orgs} organisations on GitHub"
            + (f", {len(unfound)} whose GitHub repo wasn't found" if unfound else "")
+           + (f", {len(unchecked)} not looked up on GitHub" if unchecked else "")
            + (f", {elsewhere} elsewhere." if elsewhere else "."),
            f"- Cargo has been accepted in production since registry v1.8.0 ({snap['cargo_live']}). The first cargo server arrived on {first}; the latest on {last} ({days} days).",
            f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",
