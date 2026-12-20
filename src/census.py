@@ -115,6 +115,13 @@ def github_info(repo_url):
     return "", "", "", "missing" if status == "missing" else "skipped", NO_FACTS
 
 
+def transport_type(package):
+    """The package's transport type as a string, "" when the entry has none or an odd shape."""
+    t = package.get("transport")
+    t = t.get("type") if isinstance(t, dict) else t
+    return t if isinstance(t, str) else ""
+
+
 def collect():
     total, active, types, rows = 0, 0, collections.Counter(), []
     for s in latest_servers():
@@ -135,7 +142,7 @@ def collect():
             "name": srv["name"], "version": srv.get("version", ""), "status": status, "first_cargo": first_cargo_date(srv["name"]),
             "packages": "+".join(t), "crate": crate, "repo": repo,
             "owner": owner, "owner_type": otype, "stars": stars, "github": lookup, **facts,
-            "transport": (cargo_pkg.get("transport") or {}).get("type", ""), "remotes": len(srv.get("remotes") or []),
+            "transport": transport_type(cargo_pkg), "remotes": len(srv.get("remotes") or []),
             "description": (srv.get("description") or "").strip(),
         })
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
@@ -251,25 +258,45 @@ def readme(snap):
     (ROOT / "README.md").write_text("\n".join(out))
 
 
+FACTS_FROM = "2026-12-27"  # the first snapshot that carries the repo facts
+FIELDS = ["name", "version", "status", "first_cargo", "packages", "crate", "repo", "owner", "owner_type", "stars",
+          "github", "license", "language", "topics", "homepage", "fork", "repo_created", "transport", "remotes",
+          "description"]
+STRINGS = ["license", "language", "topics", "homepage", "transport"]
+
+
+def is_date(text):
+    if type(text) is not str or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return False
+    try:
+        return bool(datetime.date.fromisoformat(text))
+    except ValueError:
+        return False
+
+
 def check(snap):
-    """Problems with a snapshot's shape: every row has the same fields, and the repo facts (from 2026-12-27)
-    have their types. Older snapshots, without the facts, pass on the first rule alone."""
-    rows, problems = snap["servers"], []
-    keys = set(rows[0])
-    date = re.compile(r"\d{4}-\d{2}-\d{2}$")
+    """Problems with a snapshot's shape. Every row has the same fields; from FACTS_FROM (or once the repo facts
+    appear), exactly FIELDS, no more: activity and usage never go in the public data. The facts have their types."""
+    rows, problems = snap.get("servers") or [], []
+    if not rows:
+        return ["no servers in the snapshot"]
+    keys = list(rows[0])
+    if (snap.get("date", "") >= FACTS_FROM or "license" in keys) and keys != FIELDS:
+        return [f"fields are {keys}, expected {FIELDS}"]
     for r in rows:
-        if set(r) != keys:
-            problems.append(f"{r['name']}: fields differ from the first row's")
+        name = r.get("name", "?")
+        if list(r) != keys:
+            problems.append(f"{name}: fields differ from the first row's")
+            continue
         if "license" not in r:
             continue
-        if not isinstance(r["remotes"], int):
-            problems.append(f"{r['name']}: remotes is not a number")
-        if r["fork"] not in (True, False, ""):
-            problems.append(f"{r['name']}: fork is not true, false or empty")
-        if r["repo_created"] and not date.match(r["repo_created"]):
-            problems.append(f"{r['name']}: repo_created is not a date")
-        if r["github"] == "repo" and r["fork"] == "":
-            problems.append(f"{r['name']}: repo found but its facts are empty")
+        bad = [k for k in STRINGS if type(r[k]) is not str]
+        bad += [] if type(r["fork"]) is bool or r["fork"] == "" else ["fork"]
+        bad += [] if type(r["remotes"]) is int and r["remotes"] >= 0 else ["remotes"]
+        if not (r["repo_created"] == "" or is_date(r["repo_created"])):
+            bad.append("repo_created")
+        if bad:
+            problems.append(f"{name}: wrong type or value for {', '.join(bad)}")
     return problems
 
 
