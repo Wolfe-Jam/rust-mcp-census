@@ -11,7 +11,7 @@ key_files:
   - src/census.py — the whole census: registry crawl, GitHub owner and stars, data/ snapshot, README.md writer
   - data/ — one snapshot per day, YYYY-MM-DD.json and YYYY-MM-DD.csv
   - README.md — generated output of src/census.py (readme())
-  - .github/workflows/weekly.yml — Sundays 17:00 UTC run that opens a census/<date> PR
+  - .github/workflows/weekly.yml — run on Sundays; opens a census/<date> PR
 stack:
   frontend: slotignored
   css_framework: slotignored
@@ -37,7 +37,7 @@ human_context:
   what: A weekly count of MCP Registry servers that list a cargo package, with each server's first cargo date, owner, packages and description.
   why: Did the cargo work, kept monitoring it, it grew into the Census
   where: This repo's README.md, with daily snapshots in data/
-  when: Weekly, Sundays 17:00 UTC (noon EST) (.github/workflows/weekly.yml)
+  when: Weekly, on Sundays, started by hand (.github/workflows/weekly.yml)
   how: src/census.py reads the MCP Registry API and the GitHub API, writes a snapshot to data/ and rewrites README.md; the weekly Action opens a census/<date> PR, and merging it publishes the count.
 monorepo:
   packages_count: slotignored
