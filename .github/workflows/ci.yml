@@ -17,8 +17,8 @@ permissions:
 jobs:
   actionlint:
     # Checks every workflow (expressions, permissions, action inputs) and, with
-    # shellcheck, the shell in each run: step. The weekly census (schedule and
-    # dispatch) otherwise only fails when it runs. Both tools are prebuilt
+    # shellcheck, the shell in each run: step. The weekly census (started by
+    # hand) otherwise only fails when it runs. Both tools are prebuilt
     # release binaries, pinned by version and SHA-256.
     # To bump: change the version, then take the SHA-256 from
     #   actionlint: actionlint_<v>_checksums.txt on its release page;
