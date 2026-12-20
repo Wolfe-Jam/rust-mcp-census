@@ -35,8 +35,8 @@ jobs:
           git add README.md data/
           git commit -m "Census: $date"
           git push -f origin "census/$date"
-          # Then on the PR: "Approve workflows to run" (its required actionlint
-          # check waits for a maintainer), then squash and merge.
+          # Then on the PR: "Approve workflows to run" (its required checks,
+          # actionlint and snapshot, wait for a maintainer), then squash and merge.
           # Assigned to the owner with a review request, so GitHub notifies
           # (email and inbox): the reminder to merge.
           gh pr create --base main --head "census/$date" --title "Census: $date" \
