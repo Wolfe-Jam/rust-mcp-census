@@ -4,9 +4,11 @@
 Usage:
     python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md
     python3 src/census.py --readme   # rebuild README.md from the snapshots already in data/
+    python3 src/census.py --check    # check the newest snapshot's shape (CI)
 
-Public data only: the MCP Registry API (registry.modelcontextprotocol.io) and, for owner and
-stars, the GitHub API through the `gh` CLI when it is installed (skipped otherwise).
+Public data only: the MCP Registry API (registry.modelcontextprotocol.io) and, for owner, stars and
+repo facts (licence, language, topics, homepage, fork, created), the GitHub API through the `gh` CLI
+when it is installed (skipped otherwise).
 Standard library only.
 """
 import collections
@@ -72,36 +74,45 @@ def github_account(url):
     return m[1], "" if repo in ("", ".", "..") else repo
 
 
-def gh_api(path, jq):
+def gh_api(path, jq, n, required):
     """(fields, status): status is "ok", "missing" (HTTP 404) or "failed" (anything else, a reply of the
-    wrong shape included)."""
+    wrong shape included). The reply must have n tab-separated fields, the first `required` of them
+    non-empty; the rest may be empty (a repo with no licence or homepage is still found)."""
     r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True)
-    fields = r.stdout.strip().split("\t")
-    if r.returncode == 0 and all(fields) and len(fields) == jq.count(",") + 1:
+    fields = r.stdout.rstrip("\n").split("\t")
+    if r.returncode == 0 and len(fields) == n and all(fields[:required]):
         return fields, "ok"
     return "", "missing" if "HTTP 404" in r.stderr else "failed"
 
 
+# Repo facts that say what a project is (licence, language, topics, homepage, fork, created), not how active it is.
+REPO_JQ = ('[.owner.login, .owner.type, .stargazers_count, (.license.spdx_id // ""), (.language // ""),'
+           ' ((.topics // []) | join(",")), (.homepage // ""), .fork, (.created_at // "")[:10]] | @tsv')
+NO_FACTS = {"license": "", "language": "", "topics": "", "homepage": "", "fork": "", "repo_created": ""}
+
+
 def github_info(repo_url):
-    """(owner, type, stars, lookup). lookup: "repo" (found) · "account" (repo gone, account found) ·
+    """(owner, type, stars, lookup, facts). facts: NO_FACTS's keys, filled when the repo was found. lookup: "repo" (found) · "account" (repo gone, account found) ·
     "missing" (GitHub answered 404 for both) · "skipped" (gh unavailable or failing) · "" (not a GitHub repo)."""
     account, repo = github_account(repo_url)
     if not account:
-        return "", "", "", ""
+        return "", "", "", "", NO_FACTS
     if not shutil.which("gh"):
-        return "", "", "", "skipped"
+        return "", "", "", "skipped", NO_FACTS
     if repo:
-        out, status = gh_api(f"repos/{account}/{repo}", "[.owner.login,.owner.type,.stargazers_count]|@tsv")
+        out, status = gh_api(f"repos/{account}/{repo}", REPO_JQ, 9, 3)
         if status == "ok":
-            owner, otype, stars = out
-            return owner, otype, int(stars), "repo"
+            owner, otype, stars, *facts = out
+            facts = dict(zip(NO_FACTS, facts))
+            facts["fork"] = facts["fork"] == "true"
+            return owner, otype, int(stars), "repo", facts
         if status == "failed":
-            return "", "", "", "skipped"
-    out, status = gh_api(f"users/{account}", "[.login,.type]|@tsv")
+            return "", "", "", "skipped", NO_FACTS
+    out, status = gh_api(f"users/{account}", "[.login,.type]|@tsv", 2, 2)
     if status == "ok":
         owner, otype = out
-        return owner, otype, "", "account"
-    return "", "", "", "missing" if status == "missing" else "skipped"
+        return owner, otype, "", "account", NO_FACTS
+    return "", "", "", "missing" if status == "missing" else "skipped", NO_FACTS
 
 
 def collect():
@@ -118,11 +129,13 @@ def collect():
             continue
         repo = (srv.get("repository") or {}).get("url", "")
         crate = next((p.get("identifier") for p in srv.get("packages") or [] if p.get("registryType") == "cargo"), "")
-        owner, otype, stars, lookup = github_info(repo)
+        owner, otype, stars, lookup, facts = github_info(repo)
+        cargo_pkg = next((p for p in srv.get("packages") or [] if p.get("registryType") == "cargo"), {})
         rows.append({
             "name": srv["name"], "version": srv.get("version", ""), "status": status, "first_cargo": first_cargo_date(srv["name"]),
             "packages": "+".join(t), "crate": crate, "repo": repo,
-            "owner": owner, "owner_type": otype, "stars": stars, "github": lookup,
+            "owner": owner, "owner_type": otype, "stars": stars, "github": lookup, **facts,
+            "transport": (cargo_pkg.get("transport") or {}).get("type", ""), "remotes": len(srv.get("remotes") or []),
             "description": (srv.get("description") or "").strip(),
         })
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
@@ -238,7 +251,33 @@ def readme(snap):
     (ROOT / "README.md").write_text("\n".join(out))
 
 
+def check(snap):
+    """Problems with a snapshot's shape: every row has the same fields, and the repo facts (from 2026-12-27)
+    have their types. Older snapshots, without the facts, pass on the first rule alone."""
+    rows, problems = snap["servers"], []
+    keys = set(rows[0])
+    date = re.compile(r"\d{4}-\d{2}-\d{2}$")
+    for r in rows:
+        if set(r) != keys:
+            problems.append(f"{r['name']}: fields differ from the first row's")
+        if "license" not in r:
+            continue
+        if not isinstance(r["remotes"], int):
+            problems.append(f"{r['name']}: remotes is not a number")
+        if r["fork"] not in (True, False, ""):
+            problems.append(f"{r['name']}: fork is not true, false or empty")
+        if r["repo_created"] and not date.match(r["repo_created"]):
+            problems.append(f"{r['name']}: repo_created is not a date")
+        if r["github"] == "repo" and r["fork"] == "":
+            problems.append(f"{r['name']}: repo found but its facts are empty")
+    return problems
+
+
 def main():
+    if "--check" in sys.argv:
+        problems = check(json.loads(sorted(DATA.glob("*.json"))[-1].read_text()))
+        print("\n".join(problems) or "snapshot shape ok")
+        sys.exit(1 if problems else 0)
     if "--readme" in sys.argv:
         snap = json.loads(sorted(DATA.glob("*.json"))[-1].read_text())
     else:

@@ -52,3 +52,19 @@ jobs:
           # skips that check silently: assert the pinned binary runs first.
           "$RUNNER_TEMP/bin/shellcheck" --version | grep -qx "version: $SHELLCHECK"
           actionlint -color -shellcheck "$RUNNER_TEMP/bin/shellcheck" -pyflakes=
+
+  snapshot:
+    # The newest snapshot has one shape (the same fields on every row, the repo facts typed), and the
+    # README is what census.py builds from it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Snapshot shape
+        run: python3 src/census.py --check
+      - name: README matches the newest snapshot
+        run: |
+          python3 src/census.py --readme
+          git diff --exit-code README.md
