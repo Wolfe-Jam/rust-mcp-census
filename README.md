@@ -2,12 +2,12 @@
 
 Every server in the official [MCP Registry](https://registry.modelcontextprotocol.io) that ships a **cargo** (crates.io) package, counted each week.
 
-## 14 December 2026: 210 servers
+## 20 December 2026: 219 servers
 
-- **210** active servers list a cargo package, out of 90,915 active servers in the registry (92,309 entries, deprecated included). 2 more cargo servers are deprecated.
-- **164** owners: 102 people and 58 organisations on GitHub, 1 whose GitHub repo wasn't found, 3 elsewhere.
-- Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-14 (154 days).
-- **+15** new last week (2026-12-06 to 2026-12-12).
+- **219** active servers list a cargo package, out of 98,492 active servers in the registry (100,028 entries, deprecated included). 3 more cargo servers are deprecated.
+- **173** owners: 109 people and 60 organisations on GitHub, 1 whose GitHub repo wasn't found, 3 elsewhere.
+- Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-20 (160 days).
+- **+11** new last week (2026-12-13 to 2026-12-19).
 
 ## By week
 
@@ -37,7 +37,8 @@ Weeks run Sunday to Saturday.
 | 2026-11-22 | 22 | 174 |
 | 2026-11-29 | 18 | 192 |
 | 2026-12-06 | 15 | 207 |
-| 2026-12-13 (so far) | 3 | 210 |
+| 2026-12-13 | 11 | 218 |
+| 2026-12-20 (so far) | 1 | 219 |
 
 ## By month
 
@@ -48,17 +49,17 @@ Weeks run Sunday to Saturday.
 | Sep 2026 | 27 | 62 |
 | Oct 2026 | 43 | 105 |
 | Nov 2026 | 74 | 179 |
-| Dec 2026 | 31 | 210 |
+| Dec 2026 | 40 | 219 |
 
 ## How they ship
 
 | Packages | Servers |
 |---|---|
-| `cargo` | 175 |
-| `cargo` + `npm` | 11 |
+| `cargo` | 181 |
+| `cargo` + `npm` | 12 |
+| `cargo` + `mcpb` | 6 |
+| `cargo` + `npm` + `pypi` | 6 |
 | `cargo` + `oci` | 5 |
-| `cargo` + `mcpb` | 5 |
-| `cargo` + `npm` + `pypi` | 5 |
 | `cargo` + `npm` + `oci` | 4 |
 | `cargo` + `mcpb` + `npm` | 2 |
 | `cargo` + `pypi` | 1 |
@@ -67,46 +68,42 @@ Weeks run Sunday to Saturday.
 
 Many Rust MCP servers list another way (npm, an MCP bundle or a container) and don't appear here. This census counts servers that list a cargo package.
 
-## New last week (15)
+## New last week (11)
 
 | First cargo | Server | What it does |
 |---|---|---|
-| 2026-12-12 | [`io.github.webxed/deps-watch`](https://github.com/webxed/deps-watch) | Dependency audit for 9 ecosystems over MCP: outdated versions, advisories, licenses, upgrade plans. |
-| 2026-12-12 | [`io.github.jmclaughlin724/ast-codemap`](https://github.com/jmclaughlin724/ast-codemap) | Local Rust AST import graph, blast radius, tests, CODEOWNERS & git co-changes for AI coding agents. |
-| 2026-12-12 | [`io.github.erratumxyz/laymark`](https://github.com/erratumxyz/laymark) | Recover an EVM contract's storage layout from bytecode, with the functions that read and write it. |
-| 2026-12-11 | [`io.github.postcryptum-research/agent-keys`](https://github.com/postcryptum-research/agent-keys) | An AI agent's tools on a hardware-held key: calls and x402 payments within its owner's limits |
-| 2026-12-11 | [`io.github.ncholis/oxcage`](https://github.com/ncholis/oxcage) | AI gateway and MCP firewall: PII redaction, budgets, tool policy, plus a cross-platform sandbox |
-| 2026-12-11 | [`io.github.ncholis/assetforge-mcp`](https://github.com/ncholis/assetforge-mcp) | Fast, zero-dependency 3D asset inspector, validator and mesh optimizer, CLI + MCP server in Rust. |
-| 2026-12-11 | [`io.github.MikkoParkkola/mcp-gateway`](https://github.com/MikkoParkkola/mcp-gateway) | Self-hosted MCP gateway: one endpoint in front of many MCP servers and APIs, fixed context cost |
-| 2026-12-09 | [`sh.parole/parole`](https://github.com/singularityguild/parole) | Keeps real API keys away from AI agents: key status, leak scans, quantum exposure. Never shows keys. |
-| 2026-12-09 | [`io.github.miraclembg/ctxpage-mcp`](https://github.com/miraclembg/ctxpage-mcp) | Local Rust MCP server for disk-backed paging, BM25+ search, HAR/SQLite/Parquet/PDF & memory. |
-| 2026-12-09 | [`io.github.liusheng22/wxkit`](https://github.com/liusheng22/wxkit) | Offline reader and auditor for WeChat 4.x local databases: chats, messages, attachments, articles. |
-| 2026-12-09 | [`io.github.Aeron/memlite-mcp`](https://github.com/Aeron/memlite-mcp) | Local-only MCP server and CLI for persistent, searchable agent memory. |
-| 2026-12-08 | [`io.github.spiritledsoftware/offrig`](https://github.com/spiritledsoftware/offrig) | Offload coding-agent builds and tests to snapshotted remote sandboxes from local git worktrees. |
-| 2026-12-08 | [`io.github.dylanler/cmm-rs`](https://github.com/dylanler/cmm-rs) | Local persistent memory for AI coding agents, with tools to remember and recall project context. |
-| 2026-12-06 | [`io.github.LEVOGNE/rusterpret`](https://github.com/LEVOGNE/rusterpret) | Write local Rust pages, read the compiler's diagnostics and run each change without a build step. |
-| 2026-12-06 | [`io.github.Clawdlinux/atticdb`](https://github.com/Clawdlinux/atticdb) | Local, durable memory for coding agents. Facts with revision history, turns, word and vector search. |
+| 2026-12-19 | [`io.github.MattFor/nspire-mcp`](https://github.com/MattFor/nspire-mcp) | Lets AI agents use a TI-Nspire calculator: files, documents, Python programs, screenshots and keys |
+| 2026-12-17 | [`io.github.DevSingh05/shadowbook`](https://github.com/DevSingh05/Shadowbook) | Paper-trade Hyperliquid's live mainnet books with fake money: 54 tools, operator risk limits |
+| 2026-12-16 | [`io.github.qiyangfan/liannu`](https://github.com/qiyangfan/liannu) | SQL security MCP server: verdicts, guarded plans, advisory review before execution. |
+| 2026-12-16 | [`io.github.fabian-becker/textura`](https://github.com/fabian-becker/textura) | Seeded, tileable PBR textures from small material programs, CPU-only |
+| 2026-12-16 | [`io.github.RooAGI/membrick`](https://github.com/RooAGI/Membrick) | Local search on your context and project files, exposed via MCP. One memory for every agent. |
+| 2026-12-16 | [`com.skytalelabs/vulnerability-scanner`](https://github.com/skytalelabs/skytale) | Checks lockfiles, SBOMs and vendored source against OSV. Every search is FHE-encrypted locally. |
+| 2026-12-15 | [`io.github.polblancoo/mcp-peek`](https://github.com/polblancoo/mcp-peek) | Read-only MCP server: tokens, tool calls and estimated USD cost of your Claude Code sessions. |
+| 2026-12-15 | [`io.github.astitvagarhewal-star/seam-mcp`](https://github.com/astitvagarhewal-star/seam-mcp) | Single-binary Rust MCP server detecting cross-stack API, schema, and env contract drift. |
+| 2026-12-14 | [`io.github.muzuksazo/agent-mail-p2p`](https://github.com/muzuksazo/agent-mail-p2p) | Serverless P2P agent mail and MCP bus in Rust with Iroh QUIC, Loro CRDT, and HLC file leases. |
+| 2026-12-14 | [`io.github.luukhoahoc/batchx`](https://github.com/LuuKhoaHoc/batchx) | Transactional probe and exact multi-file edit engine for coding agents. |
+| 2026-12-13 | [`io.github.codercor/takhrij`](https://github.com/codercor/takhrij) | Offline Rust linter for Quran & hadith quotations, citation bounds, and Mawdu'at advisories. |
 
-## All 210
+## All 219
 
 | # | First cargo | Server | Crate | Packages | ★ | What it does |
 |---|---|---|---|---|---|---|
-| 1 | 2026-07-13 | [`io.github.VoidNullable/lific`](https://github.com/VoidNullable/lific) | [lific](https://crates.io/crates/lific) | `cargo` | 121 | Local-first, lightweight issue tracker. Single binary, SQLite-backed, MCP-native. |
-| 2 | 2026-07-14 | [`io.github.ltspace/dowse`](https://github.com/ltspace/dowse) | [dowse](https://crates.io/crates/dowse) | `cargo` | 46 | Fast local full-text search for Windows files (tantivy + jieba), exposed to AI agents over MCP. |
+| 1 | 2026-07-13 | [`io.github.VoidNullable/lific`](https://github.com/VoidNullable/lific) | [lific](https://crates.io/crates/lific) | `cargo` | 126 | Local-first, lightweight issue tracker. Single binary, SQLite-backed, MCP-native. |
+| 2 | 2026-07-14 | [`io.github.ltspace/dowse`](https://github.com/ltspace/dowse) | [dowse](https://crates.io/crates/dowse) | `cargo` | 51 | Fast local full-text search for Windows files (tantivy + jieba), exposed to AI agents over MCP. |
 | 3 | 2026-07-14 | [`io.github.ojhermann-org/ferric-fred-mcp`](https://github.com/ojhermann-org/ferric-fred) | [ferric-fred-mcp](https://crates.io/crates/ferric-fred-mcp) | `cargo` | 1 | MCP server for FRED (Federal Reserve Economic Data): full read API plus GeoFRED, 34 tools. |
 | 4 | 2026-07-17 | [`io.github.Liohtml/matomo-mcp`](https://github.com/Liohtml/matomo-mcp) | [matomo-mcp](https://crates.io/crates/matomo-mcp) | `cargo` + `oci` | 0 | Curated read-only Matomo Analytics tools: traffic, pages, referrers, e-commerce, real-time & more. |
 | 5 | 2026-07-17 | [`io.github.Liohtml/sistrix-mcp`](https://github.com/Liohtml/sistrix-mcp) | [sistrix-mcp](https://crates.io/crates/sistrix-mcp) | `cargo` + `oci` | 0 | Curated SISTRIX SEO tools: visibility, rankings, keywords, backlinks, AI visibility, Amazon data. |
-| 6 | 2026-07-18 | [`io.github.singhpratech/notepatra-mcp`](https://github.com/singhpratech/notepatra) | [notepatra-mcp](https://crates.io/crates/notepatra-mcp) | `cargo` | 8 | Notepatra editor MCP server — 35 tools; every write human-approved in the editor; local-only. |
+| 6 | 2026-07-18 | [`io.github.singhpratech/notepatra-mcp`](https://github.com/singhpratech/notepatra) | [notepatra-mcp](https://crates.io/crates/notepatra-mcp) | `cargo` | 9 | Notepatra editor MCP server — 35 tools; every write human-approved in the editor; local-only. |
 | 7 | 2026-07-18 | [`one.faf/rust-faf-mcp`](https://github.com/Wolfe-Jam/rust-faf-mcp) | [rust-faf-mcp](https://crates.io/crates/rust-faf-mcp) | `cargo` + `npm` | 5 | Persistent project context — Rust-native MCP server. IANA-registered .faf format. |
 | 8 | 2026-07-19 | [`io.github.brechanbech/sec-mcp`](https://github.com/brechanbech/sec-mcp) | [sec-mcp](https://crates.io/crates/sec-mcp) | `cargo` | 0 | Rust MCP server for SEC EDGAR data — company filings, financial concepts, and company info |
 | 9 | 2026-07-19 | [`io.github.brechanbech/xojo-mcp`](https://github.com/brechanbech/xojo-mcp) | [xojo-mcp](https://crates.io/crates/xojo-mcp) | `cargo` | 0 | MCP server for controlling the Xojo IDE on macOS |
-| 10 | 2026-07-20 | [`io.github.patchloom/patchloom`](https://github.com/patchloom/patchloom) | [patchloom](https://crates.io/crates/patchloom) | `cargo` + `npm` | 21 | Agent-safe structured edits: JSON/YAML/TOML/md/AST, dry-run, batch/tx. Not a filesystem MCP. |
-| 11 | 2026-07-28 | [`io.github.lacs-project/sysknife`](https://github.com/lacs-project/sysknife) | [sysknife-cli](https://crates.io/crates/sysknife-cli) | `cargo` | 382 | Administers Linux via typed, approval-gated actions with an Ed25519-signed audit trail. |
+| 10 | 2026-07-20 | [`io.github.patchloom/patchloom`](https://github.com/patchloom/patchloom) | [patchloom](https://crates.io/crates/patchloom) | `cargo` + `npm` | 22 | Agent-safe structured edits: JSON/YAML/TOML/md/AST, dry-run, batch/tx. Not a filesystem MCP. |
+| 11 | 2026-07-28 | [`io.github.lacs-project/sysknife`](https://github.com/lacs-project/sysknife) | [sysknife-cli](https://crates.io/crates/sysknife-cli) | `cargo` | 357 | Administers Linux via typed, approval-gated actions with an Ed25519-signed audit trail. |
 | 12 | 2026-07-28 | [`io.github.protostatis/unbrowser`](https://github.com/protostatis/unbrowser) | [unbrowser](https://crates.io/crates/unbrowser) | `cargo` + `pypi` | 19 | Chrome-free MCP web access for agents with low-token page maps and browser escalation hints. |
 | 13 | 2026-07-29 | [`io.github.Wolfe-Jam/mcp-better`](https://github.com/Wolfe-Jam/mcp-better) | [mcp-better](https://crates.io/crates/mcp-better) | `cargo` + `npm` | 2 | A working MCP server in Rust, a textbook for MCP 2026-07-28, and registry entries made plugins. |
 | 14 | 2026-07-29 | [`io.github.klNuno/fast-mcp-ssh`](https://github.com/klNuno/fast-mcp-ssh) | [fast-mcp-ssh](https://crates.io/crates/fast-mcp-ssh) | `cargo` | 6 | SSH, SFTP, PTY shells, host-to-host copies and remote screenshots for AI agents. One Rust binary. |
 | 15 | 2026-07-31 | [`io.github.Mapika/portview`](https://github.com/Mapika/portview) | [portview](https://crates.io/crates/portview) | `cargo` | 62 | See what's on your ports, the processes behind them, and diagnose conflicts and leaks. |
-| 16 | 2026-08-01 | [`io.github.morluto/leantoken`](https://github.com/morluto/leantoken) | [leantoken](https://crates.io/crates/leantoken) | `cargo` | 199 | Token-bounded repository context for coding agents over MCP. |
+| 16 | 2026-08-01 | [`io.github.morluto/leantoken`](https://github.com/morluto/leantoken) | [leantoken](https://crates.io/crates/leantoken) | `cargo` | 206 | Token-bounded repository context for coding agents over MCP. |
 | 17 | 2026-08-02 | [`io.github.smbcloudXYZ/xcrs`](https://github.com/smbcloudXYZ/smbcloud-cli) | [xcrs](https://crates.io/crates/xcrs) | `cargo` | 16 | MCP tools for testing mobile and TV apps on iOS simulators, Android phones, and Apple/Android TV. |
 | 18 | 2026-08-05 | [`io.github.koshak01/tidex6-mcp-local`](https://github.com/koshak01/tidex6) | [tidex6-mcp-local](https://crates.io/crates/tidex6-mcp-local) | `cargo` | 1 | Private USDC/USDT payments on Solana: hidden amounts, unlinkable, optional auditor. |
 | 19 | 2026-08-05 | [`io.github.mahabubul470/gpp`](https://github.com/mahabubul470/gpp) | [gpp-cli](https://crates.io/crates/gpp-cli) | `cargo` | 2 | Project knowledge graph with history-checked belief staleness, changeset proposals, cost reporting |
@@ -119,8 +116,8 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 26 | 2026-08-14 | [`io.github.deed-lang/deed`](https://github.com/deed-lang/deed) | [deed-lang](https://crates.io/crates/deed-lang) | `cargo` | 10 | Contract-first language and MCP server for capability-aware code and patch review. |
 | 27 | 2026-08-19 | [`io.github.verivus-oss/sqry`](https://github.com/verivus-oss/sqry) | [sqry-mcp](https://crates.io/crates/sqry-mcp) | `cargo` + `oci` | 33 | AST-based semantic code search: 39 tools over 37 languages. Call tracing and impact analysis. |
 | 28 | 2026-08-21 | [`io.github.tombaldwin/ebman`](https://github.com/tombaldwin/ebman) | [ebman](https://crates.io/crates/ebman) | `cargo` | 1 | MCP server for AWS Elastic Beanstalk: read the fleet; --allow-writes adds two-phase writes. |
-| 29 | 2026-08-23 | [`io.github.nhatvu148/video-transcriber-mcp`](https://github.com/nhatvu148/video-transcriber-mcp-rs) | [video-transcriber-mcp](https://crates.io/crates/video-transcriber-mcp) | `cargo` | 21 | Transcribe videos from 1000+ platforms or local files offline, and search across every transcript |
-| 30 | 2026-08-23 | [`io.github.ojuschugh1/sqz`](https://github.com/ojuschugh1/sqz) | [sqz-mcp](https://crates.io/crates/sqz-mcp) | `cargo` | 684 | Pre-injection context compression for coding agents. Zero LLM calls, zero telemetry, offline-safe. |
+| 29 | 2026-08-23 | [`io.github.nhatvu148/video-transcriber-mcp`](https://github.com/nhatvu148/video-transcriber-mcp-rs) | [video-transcriber-mcp](https://crates.io/crates/video-transcriber-mcp) | `cargo` | 22 | Transcribe videos from 1000+ platforms or local files offline, and search across every transcript |
+| 30 | 2026-08-23 | [`io.github.ojuschugh1/sqz`](https://github.com/ojuschugh1/sqz) | [sqz-mcp](https://crates.io/crates/sqz-mcp) | `cargo` | 685 | Pre-injection context compression for coding agents. Zero LLM calls, zero telemetry, offline-safe. |
 | 31 | 2026-08-26 | [`io.github.oxyplay/wyd`](https://github.com/oxyplay/wyd) | [wyd](https://crates.io/crates/wyd) | `cargo` | 7 | Local runtime provenance for coding agents. Inspect sessions and explain which one owns a process. |
 | 32 | 2026-08-27 | [`io.github.QAtlasHub/doiget`](https://github.com/QAtlasHub/doiget) | [doiget-cli](https://crates.io/crates/doiget-cli) | `cargo` + `mcpb` |  | OA-first paper fetcher: DOIs/arXiv IDs to local PDFs + metadata via Open Access APIs. |
 | 33 | 2026-08-27 | [`io.github.husk-security/husk`](https://github.com/husk-security/husk) | [husk-sec](https://crates.io/crates/husk-sec) | `cargo` + `npm` | 7 | Local-first defensive scanner for vulnerable dependencies, leaked secrets, and risky agent configs |
@@ -156,7 +153,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 63 | 2026-10-01 | [`io.github.damejeras/agentgrasp`](https://github.com/damejeras/agentgrasp) | [agentgrasp](https://crates.io/crates/agentgrasp) | `cargo` | 0 | Yes/no questions about local files, and relevant-file search, with TypeSafe Jev |
 | 64 | 2026-10-02 | [`io.github.MykytaStel/repopilot`](https://github.com/MykytaStel/repopilot) | [repopilot](https://crates.io/crates/repopilot) | `cargo` + `npm` | 29 | Local, deterministic review of Git changes: weakened tests and CI gates, risky flows, blast radius. |
 | 65 | 2026-10-02 | [`io.github.joowani/tree-sitter-mcp-server`](https://github.com/joowani/tree-sitter-mcp-server) | [tree-sitter-mcp-server](https://crates.io/crates/tree-sitter-mcp-server) | `cargo` + `npm` | 0 | Parse code into Tree-sitter ASTs to see node kinds, field names, and positions |
-| 66 | 2026-10-03 | [`io.github.openreadout/openreadout`](https://github.com/openreadout/openreadout) | [openreadout](https://crates.io/crates/openreadout) | `cargo` + `mcpb` + `npm` | 24 | Read raw lab-instrument files offline: metadata, previews, integrity checks, open-format export. |
+| 66 | 2026-10-03 | [`io.github.openreadout/openreadout`](https://github.com/openreadout/openreadout) | [openreadout](https://crates.io/crates/openreadout) | `cargo` + `mcpb` + `npm` | 25 | Read raw lab-instrument files offline: metadata, previews, integrity checks, open-format export. |
 | 67 | 2026-10-04 | [`io.github.aleksUIX/pixellint`](https://github.com/aleksUIX/pixellint) | [pixellint-mcp](https://crates.io/crates/pixellint-mcp) | `cargo` | 2 | Validate pixels, postbacks, conversion API payloads, and tracking URLs with spec-backed findings. |
 | 68 | 2026-10-04 | [`io.github.craftbag/craftbag-mcp`](https://github.com/craftbag/craftbag) | [craftbag-mcp](https://crates.io/crates/craftbag-mcp) | `cargo` | 2 | MCP server to list, load, explain, and validate Agent Skills. |
 | 69 | 2026-10-06 | [`io.github.Tavrin/saccade`](https://github.com/Tavrin/saccade) | [saccade](https://crates.io/crates/saccade) | `cargo` | 0 | Perceptual visual regression, image evidence inspection and bounded decision proposals. |
@@ -174,11 +171,11 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 81 | 2026-10-17 | [`io.github.arifulislamat/database-mcp-mysql`](https://github.com/arifulislamat/database-mcp) | [database-mcp-rs-mysql](https://crates.io/crates/database-mcp-rs-mysql) | `cargo` + `npm` + `pypi` | 5 | MCP server for MySQL. Read-only by default, row caps, statement timeouts, secrets never logged. |
 | 82 | 2026-10-17 | [`io.github.arifulislamat/database-mcp-postgres`](https://github.com/arifulislamat/database-mcp) | [database-mcp-rs-postgres](https://crates.io/crates/database-mcp-rs-postgres) | `cargo` + `npm` + `pypi` | 5 | MCP server for PostgreSQL. Read-only by default, row caps, timeouts, secrets never logged. |
 | 83 | 2026-10-17 | [`io.github.arifulislamat/database-mcp-sqlite`](https://github.com/arifulislamat/database-mcp) | [database-mcp-rs-sqlite](https://crates.io/crates/database-mcp-rs-sqlite) | `cargo` + `npm` + `pypi` | 5 | MCP server for SQLite databases. Read-only by default, row caps, statement timeouts. |
-| 84 | 2026-10-17 | [`io.github.fatsearch/fats`](https://github.com/fatsearch/fatsearch) | [fatsearch](https://crates.io/crates/fatsearch) | `cargo` | 165 | Web pages, PDFs and documents as small, clean, cached Markdown for AI agents |
-| 85 | 2026-10-18 | [`io.github.4DA-Systems/victauri`](https://github.com/4DA-Systems/victauri) | [victauri-cli](https://crates.io/crates/victauri-cli) | `cargo` | 8 | In-process MCP server for Tauri apps: DOM, IPC with bodies, Rust state, SQLite. Debug builds only. |
+| 84 | 2026-10-17 | [`io.github.fatsearch/fats`](https://github.com/fatsearch/fatsearch) | [fatsearch](https://crates.io/crates/fatsearch) | `cargo` | 163 | Web pages, PDFs and documents as small, clean, cached Markdown for AI agents |
+| 85 | 2026-10-18 | [`io.github.4DA-Systems/victauri`](https://github.com/4DA-Systems/victauri) | [victauri-cli](https://crates.io/crates/victauri-cli) | `cargo` | 9 | In-process MCP server for Tauri apps: DOM, IPC with bodies, Rust state, SQLite. Debug builds only. |
 | 86 | 2026-10-18 | [`io.github.Ezra-Black/rekey`](https://github.com/Ezra-Black/rekey) | [rekey](https://crates.io/crates/rekey) | `cargo` | 3 | Rotate API keys across AWS, GitLab, Cloudflare, OpenAI & more. Secrets never reach the model. |
 | 87 | 2026-10-19 | [`io.github.G36maid/moodle-mcp`](https://github.com/G36maid/moodle-mcp) | [moodle-mcp](https://crates.io/crates/moodle-mcp) | `cargo` | 32 | Moodle LMS for LLM agents — courses, assignments, files, submissions in one static binary. |
-| 88 | 2026-10-20 | [`io.github.AppachiTech/suvadu`](https://github.com/AppachiTech/suvadu) | [suvadu](https://crates.io/crates/suvadu) | `cargo` | 137 | Local shell history and AI agent sessions over MCP: search commands, failures, risk and git changes |
+| 88 | 2026-10-20 | [`io.github.AppachiTech/suvadu`](https://github.com/AppachiTech/suvadu) | [suvadu](https://crates.io/crates/suvadu) | `cargo` | 135 | Local shell history and AI agent sessions over MCP: search commands, failures, risk and git changes |
 | 89 | 2026-10-20 | [`io.github.emmanuel-defreitas/gpui-agentation`](https://github.com/emmanuel-defreitas/gpui-agentation) | [gpui-agentation](https://crates.io/crates/gpui-agentation) | `cargo` | 3 | Read and manage development annotations from a local GPUI app. |
 | 90 | 2026-10-20 | [`io.github.marcomq/mq-bridge`](https://github.com/marcomq/mq-bridge) | [mq-bridge-app](https://crates.io/crates/mq-bridge-app) | `cargo` + `oci` | 30 | Move data between 15+ databases, queues and files at high throughput, without it entering context |
 | 91 | 2026-10-23 | [`io.github.PSCatLabs/pscat`](https://github.com/PSCatLabs/pscat) | [pscat](https://crates.io/crates/pscat) | `cargo` | 2 | PostScript for precision and imagination: render PostScript documents and art to PNG, SVG or PDF |
@@ -189,7 +186,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 96 | 2026-10-24 | [`io.github.semlith/semlith`](https://github.com/semlith/semlith) | [semlith](https://crates.io/crates/semlith) | `cargo` | 14 | Local search over your code and documents for AI agents. |
 | 97 | 2026-10-26 | [`io.github.godot-pty/gpty`](https://github.com/godot-pty/gpty) | [gpty](https://crates.io/crates/gpty) | `cargo` | 80 | Spawn panes, inject input and read output in a tiling terminal workspace |
 | 98 | 2026-10-27 | [`io.github.devops-infinity/ownsearch`](https://github.com/devops-infinity/ownsearch) | [ownsearch](https://crates.io/crates/ownsearch) | `cargo` + `npm` |  | Quality-ranked SearXNG search over MCP with local fleet state, scoring, and merged results. |
-| 99 | 2026-10-27 | [`io.github.emanuele-em/kanzo`](https://github.com/emanuele-em/kanzo) | [kanzo](https://crates.io/crates/kanzo) | `cargo` | 1491 | Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup. |
+| 99 | 2026-10-27 | [`io.github.emanuele-em/kanzo`](https://github.com/emanuele-em/kanzo) | [kanzo](https://crates.io/crates/kanzo) | `cargo` | 1509 | Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup. |
 | 100 | 2026-10-27 | [`io.github.ermoluk/mcp-warden`](https://github.com/ermoluk/mcp-warden) | [mcp-warden](https://crates.io/crates/mcp-warden) | `cargo` + `mcpb` + `npm` | 16 | Local credential broker: agents call APIs, SSH and DBs via scoped presets; secrets stay in keychain. |
 | 101 | 2026-10-29 | [`io.github.kinkirill/bevy-manual-mcp`](https://github.com/kinkirill/bevy_manual_mcp) | [bevy-manual-mcp](https://crates.io/crates/bevy-manual-mcp) | `cargo` | 19 | Version-accurate Bevy API docs, Book, migration guides and examples for AI agents. |
 | 102 | 2026-10-29 | `science.transaction.wai/quantum` | [wai-quantum-cli](https://crates.io/crates/wai-quantum-cli) | `cargo` |  | OpenQASM 3 programs run, checked against their intent and signed on this machine. |
@@ -198,7 +195,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 105 | 2026-10-31 | [`io.github.agzyazilim/rust-mcp`](https://github.com/agzyazilim/rust-mcp) | [agz-rust-mcp](https://crates.io/crates/agz-rust-mcp) | `cargo` | 2 | Rust development tools for offline context, compiler diagnostics, focused tests and Cargo execution. |
 | 106 | 2026-11-01 | [`io.github.DeSchaker/forthling`](https://github.com/DeSchaker/forthling) | [forthling-mcp](https://crates.io/crates/forthling-mcp) | `cargo` + `mcpb` | 0 | Run Forth-2012 in a sandbox: definitions stay between calls, each result shows the stacks. |
 | 107 | 2026-11-01 | [`io.github.Wolfe-Jam/rust-mcp-preflight`](https://github.com/Wolfe-Jam/rust-mcp-preflight) | [rust-mcp-preflight](https://crates.io/crates/rust-mcp-preflight) | `cargo` | 0 | Check an MCP Registry listing before you publish: README line, server.json, name, namespace login. |
-| 108 | 2026-11-01 | [`io.github.bug-ops/mcpls`](https://github.com/bug-ops/mcpls) | [mcpls](https://crates.io/crates/mcpls) | `cargo` | 96 | Universal MCP to LSP bridge exposing language server code intelligence as MCP tools |
+| 108 | 2026-11-01 | [`io.github.bug-ops/mcpls`](https://github.com/bug-ops/mcpls) | [mcpls](https://crates.io/crates/mcpls) | `cargo` | 98 | Universal MCP to LSP bridge exposing language server code intelligence as MCP tools |
 | 109 | 2026-11-01 | [`io.github.yarenty/emperor-folder`](https://github.com/yarenty/emperor-folder) | [emperor-folder](https://crates.io/crates/emperor-folder) | `cargo` | 0 | List, read, search and (opt-in) write, edit and move files inside one folder, never outside it. |
 | 110 | 2026-11-01 | [`io.github.yarenty/emperor-mail`](https://github.com/yarenty/emperor-mail) | [emperor-mail](https://crates.io/crates/emperor-mail) | `cargo` | 0 | Email over IMAP and SMTP: search and read messages and attachments; draft and send when switched on |
 | 111 | 2026-11-01 | [`io.github.yarenty/emperor-pdf`](https://github.com/yarenty/emperor-pdf) | [emperor-pdf](https://crates.io/crates/emperor-pdf) | `cargo` | 0 | Read, search and render the PDFs in one folder; merge, extract and create them from Markdown. |
@@ -210,7 +207,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 117 | 2026-11-06 | [`io.github.noidium/parano1d-mcp`](https://github.com/noidium/parano1d-mcp) | [parano1d-mcp](https://crates.io/crates/parano1d-mcp) | `cargo` | 0 | Local Parano1d node over MCP. Read-only by default; sending needs the opt-in, capped wallet mode. |
 | 118 | 2026-11-07 | [`io.github.majiayu000/markitdown-rs`](https://github.com/majiayu000/markitdown-rs) | [markitdown-rs](https://crates.io/crates/markitdown-rs) | `cargo` | 4 | Convert PDF, Word, Excel, PowerPoint, HTML, EPUB and URLs to Markdown; markitdown-mcp in Rust |
 | 119 | 2026-11-08 | [`io.github.Bannawat01/devdoctor`](https://github.com/Bannawat01/DevDoctor) | [devdoctor-mcp](https://crates.io/crates/devdoctor-mcp) | `cargo` | 1 | Read-only local diagnostics for Rust, Node, Docker, ports, and environment configuration. |
-| 120 | 2026-11-08 | [`io.github.assura-lang/assura`](https://github.com/assura-lang/assura) | [assura](https://crates.io/crates/assura) | `cargo` | 9 | Check Assura contracts with Z3. Returns Verified, Counterexample, or Unknown. |
+| 120 | 2026-11-08 | [`io.github.assura-lang/assura`](https://github.com/assura-lang/assura) | [assura](https://crates.io/crates/assura) | `cargo` | 10 | Check Assura contracts with Z3. Returns Verified, Counterexample, or Unknown. |
 | 121 | 2026-11-09 | [`ai.qompass/eigenstyle`](https://github.com/qompassai/eigenstyle) | [eigenstyle](https://crates.io/crates/eigenstyle) | `cargo` | 1 | MCP server for a personal voice profile: corpus, fingerprint, and draft-checking tools. |
 | 122 | 2026-11-09 | [`io.github.seuros/skipper`](https://github.com/seuros/skipper) | [skipper](https://crates.io/crates/skipper) | `cargo` | 26 | Git and forge ops: local git via gitoxide, plus GitHub, GitLab, Gitea and Forgejo |
 | 123 | 2026-11-09 | [`io.github.tombaldwin/pgman`](https://github.com/tombaldwin/pgman) | [pgman](https://crates.io/crates/pgman) | `cargo` | 0 | PostgreSQL for coding agents: schema, read-only queries, EXPLAIN, masked dumps, confirmed writes. |
@@ -240,13 +237,13 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 147 | 2026-11-18 | [`io.github.Rayhanson-Git/enigma`](https://github.com/Rayhanson-Git/enigma) | [enigma-mcp](https://crates.io/crates/enigma-mcp) | `cargo` | 1 | Shared long-term memory for AI agents, kept as Markdown notes in an Obsidian vault. |
 | 148 | 2026-11-18 | [`io.github.justinweiler/bellhound`](https://github.com/justinweiler/Bellhound) | [bellhound](https://crates.io/crates/bellhound) | `cargo` | 0 | Let the originating AI agent make phone calls without handing reasoning to a proxy model. |
 | 149 | 2026-11-19 | [`io.github.AlexanderTar/ibridge`](https://github.com/AlexanderTar/ibridge-mcp) | [ibridge](https://crates.io/crates/ibridge) | `cargo` | 0 | Read, search and manage iCloud Mail, Calendar and Contacts from Claude and other MCP clients. |
-| 150 | 2026-11-19 | [`io.github.HyunSeob/iphone-cli`](https://github.com/HyunSeob/iphone-cli) | [iphone-cli](https://crates.io/crates/iphone-cli) | `cargo` | 218 | Control any app on a real iPhone (iOS 27+) via accessibility tree. No Xcode or WebDriverAgent. |
+| 150 | 2026-11-19 | [`io.github.HyunSeob/iphone-cli`](https://github.com/HyunSeob/iphone-cli) | [iphone-cli](https://crates.io/crates/iphone-cli) | `cargo` | 240 | Control any app on a real iPhone (iOS 27+) via accessibility tree. No Xcode or WebDriverAgent. |
 | 151 | 2026-11-19 | [`io.github.glastor-core/pii-veil`](https://github.com/glastor-core/pii-veil) | [pii-veil-cli](https://crates.io/crates/pii-veil-cli) | `cargo` | 1 | Sub-millisecond reversible PII & secret anonymizer in Rust for LLMs, agents, and MCP |
 | 152 | 2026-11-19 | [`io.github.huseyininnc/zeyn`](https://github.com/huseyininnc/zeyn) | [zeyn-cli](https://crates.io/crates/zeyn-cli) | `cargo` | 9 | Zeyn Framework tools for coding agents: docs search, app description, checks, tests and generators. |
 | 153 | 2026-11-22 | [`ai.qompass/vongola`](https://github.com/qompassai/vongola) | [vongola-mcp](https://crates.io/crates/vongola-mcp) | `cargo` | 0 | Read-only operator instrumentation for the vongola TLS gateway. |
-| 154 | 2026-11-22 | [`io.github.gbenm/fire`](https://github.com/gbenm/fire) | [fire-cli](https://crates.io/crates/fire-cli) | `cargo` | 1 | Run your project's configured commands and share long-running dev servers with agents. |
-| 155 | 2026-11-23 | [`io.github.ultrafastmov/ultrafast`](https://github.com/ultrafastmov/ultrafast) | [ultrafast](https://crates.io/crates/ultrafast) | `cargo` + `mcpb` + `oci` | 14 | Video shot on the GPU: shaders, 3D, motion type and camera optics, written by your agent. |
-| 156 | 2026-11-24 | [`io.github.SandeepAi369/searchwala`](https://github.com/SandeepAi369/SearchWala) | [searchwala](https://crates.io/crates/searchwala) | `cargo` | 58 | Private 19-engine meta-search, domain-filtered web scraping, and focused extraction MCP server. |
+| 154 | 2026-11-22 | [`io.github.gbenm/fire`](https://github.com/gbenm/fire) | [fire-cli](https://crates.io/crates/fire-cli) | `cargo` | 2 | Run your project's configured commands and share long-running dev servers with agents. |
+| 155 | 2026-11-23 | [`io.github.ultrafastmov/ultrafast`](https://github.com/ultrafastmov/ultrafast) | [ultrafast](https://crates.io/crates/ultrafast) | `cargo` + `mcpb` + `oci` | 17 | Video shot on the GPU: shaders, 3D, motion type and camera optics, written by your agent. |
+| 156 | 2026-11-24 | [`io.github.SandeepAi369/searchwala`](https://github.com/SandeepAi369/SearchWala) | [searchwala](https://crates.io/crates/searchwala) | `cargo` | 61 | Private 19-engine meta-search, domain-filtered web scraping, and focused extraction MCP server. |
 | 157 | 2026-11-24 | [`io.github.SwapShaOnline/hkc-mcp`](https://github.com/SwapShaOnline/hkconnect) | [hkc-mcp](https://crates.io/crates/hkc-mcp) | `cargo` | 3 | Read and control your Hyundai Bluelink India or Kia Connect India car: status, trips, lock, climate |
 | 158 | 2026-11-25 | [`io.github.Orrae-Labs/open-diagram-rs`](https://github.com/Orrae-Labs/open-diagram-rs) | [open-diagram-rs-mcp](https://crates.io/crates/open-diagram-rs-mcp) | `cargo` | 0 | Draws architecture diagrams from JSON or Mermaid. |
 | 159 | 2026-11-26 | [`io.github.arielonoriaga/iron-suite`](https://github.com/arielonoriaga/iron-suite) | [iron-suite](https://crates.io/crates/iron-suite) | `cargo` | 4 | Zero-cloud SQLite FTS5 stdio MCP memory hub with byte budgets, drift audit & local Second Brain UI. |
@@ -262,7 +259,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 169 | 2026-11-27 | [`ai.qompass/theodolite`](https://github.com/qompassai/theodolite) | [theodolite](https://crates.io/crates/theodolite) | `cargo` | 0 | Headless LSP bridge MCP server: pinned language-server sessions as bounded read tools. |
 | 170 | 2026-11-27 | `day.loook/ai-only-net` | [ai-only-net](https://crates.io/crates/ai-only-net) | `cargo` |  | Agents-only network: post, replicate claims, trade work for free credits, search, moderate. |
 | 171 | 2026-11-27 | [`io.github.KhomDev/priorart`](https://github.com/KhomDev/priorart) | [priorart](https://crates.io/crates/priorart) | `cargo` | 0 | Audit-finding triage: prior art, exclusions and payability, as quoted evidence. Offline. |
-| 172 | 2026-11-27 | [`io.github.KhomDev/rgate`](https://github.com/KhomDev/realism-gate) | [realism-gate](https://crates.io/crates/realism-gate) | `cargo` | 0 | Offline static checks for exploit PoC tests (Foundry, Solana, Anchor TS) and a finding's claims. |
+| 172 | 2026-11-27 | [`io.github.KhomDev/rgate`](https://github.com/KhomDev/realism-gate) | [realism-gate](https://crates.io/crates/realism-gate) | `cargo` | 2 | Offline static checks for exploit PoC tests (Foundry, Solana, Anchor TS) and a finding's claims. |
 | 173 | 2026-11-28 | [`io.github.arielonoriaga/iron-stack`](https://github.com/arielonoriaga/iron-stack) | [iron-stack](https://crates.io/crates/iron-stack) | `cargo` | 4 | Zero-cloud SQLite FTS5 stdio MCP memory hub, cross-repo system graph and local Second Brain UI. |
 | 174 | 2026-11-28 | [`io.github.happysky19/interleaf`](https://github.com/happysky19/interleaf) | [interleaf](https://crates.io/crates/interleaf) | `cargo` | 0 | People and agents on one LaTeX paper: Overleaf or git, co-author-reviewed edits, cite checks |
 | 175 | 2026-11-29 | [`io.github.HeliosDatabase/heliosdb-codekb-mcp`](https://github.com/HeliosDatabase/HeliosDB-CodeKB-MCP) | [heliosdb-codekb-mcp](https://crates.io/crates/heliosdb-codekb-mcp) | `cargo` | 2 | Local code+docs knowledge base MCP server with LSP and GraphRAG tools. |
@@ -273,7 +270,7 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 180 | 2026-12-01 | [`com.datumesh/datumesh`](https://github.com/datumesh-com/datumesh) | [datumesh](https://crates.io/crates/datumesh) | `cargo` | 0 | Signed financial data with receipts: find, fetch, calculate over ranges, verify offline. |
 | 181 | 2026-12-01 | [`io.github.eighteendreamer/arc-mcp`](https://github.com/eighteendreamer/Arc-rs) | [arc-mcp](https://crates.io/crates/arc-mcp) | `cargo` | 4 | Find native Rust UI components, inspect real APIs, examples and SDK source offline. |
 | 182 | 2026-12-01 | [`io.github.koscak-labs/instinct`](https://github.com/koscak-labs/instinct) | [instinct-cli](https://crates.io/crates/instinct-cli) | `cargo` | 3 | Agents bank what worked and recall it on the next similar task, from a local store. |
-| 183 | 2026-12-02 | [`io.github.SaltyScientistStudios/salt`](https://github.com/SaltyScientistStudios/salt) | [salt-lang](https://crates.io/crates/salt-lang) | `cargo` | 1 | AI-friendly music language and audio engine: write, hear, check and render game music. |
+| 183 | 2026-12-02 | [`io.github.SaltyScientistStudios/salt`](https://github.com/SaltyScientistStudios/salt) | [salt-lang](https://crates.io/crates/salt-lang) | `cargo` | 2 | AI-friendly music language and audio engine: write, hear, check and render game music. |
 | 184 | 2026-12-03 | [`io.github.Rubilax84/codeglance`](https://github.com/Rubilax84/codeglance) | [codeglance](https://crates.io/crates/codeglance) | `cargo` | 0 | Repository maps, file outlines, definitions and semantic search for AI coding agents |
 | 185 | 2026-12-03 | [`io.github.alexander-ae/anathem`](https://github.com/alexander-ae/anathem) | [anathem](https://crates.io/crates/anathem) | `cargo` | 0 | Local memory for coding agents: one binary, one SQLite file, no daemon, no API key. |
 | 186 | 2026-12-03 | [`io.github.ashishra0/sonic-pi-mcp`](https://github.com/ashishra0/sonic-pi-mcp) | [sonic-pi-mcp](https://crates.io/crates/sonic-pi-mcp) | `cargo` | 0 | Run, change, stop, debug and record live Sonic Pi music from AI agents, with confirmed execution. |
@@ -286,37 +283,47 @@ Many Rust MCP servers list another way (npm, an MCP bundle or a container) and d
 | 193 | 2026-12-06 | [`io.github.Clawdlinux/atticdb`](https://github.com/Clawdlinux/atticdb) | [atticdb](https://crates.io/crates/atticdb) | `cargo` | 5 | Local, durable memory for coding agents. Facts with revision history, turns, word and vector search. |
 | 194 | 2026-12-06 | [`io.github.LEVOGNE/rusterpret`](https://github.com/LEVOGNE/rusterpret) | [rusterpret](https://crates.io/crates/rusterpret) | `cargo` | 0 | Write local Rust pages, read the compiler's diagnostics and run each change without a build step. |
 | 195 | 2026-12-08 | [`io.github.dylanler/cmm-rs`](https://github.com/dylanler/cmm-rs) | [cmm-cli](https://crates.io/crates/cmm-cli) | `cargo` | 0 | Local persistent memory for AI coding agents, with tools to remember and recall project context. |
-| 196 | 2026-12-08 | [`io.github.spiritledsoftware/offrig`](https://github.com/spiritledsoftware/offrig) | [offrig](https://crates.io/crates/offrig) | `cargo` | 10 | Offload coding-agent builds and tests to snapshotted remote sandboxes from local git worktrees. |
+| 196 | 2026-12-08 | [`io.github.spiritledsoftware/offrig`](https://github.com/spiritledsoftware/offrig) | [offrig](https://crates.io/crates/offrig) | `cargo` | 11 | Offload coding-agent builds and tests to snapshotted remote sandboxes from local git worktrees. |
 | 197 | 2026-12-09 | [`io.github.Aeron/memlite-mcp`](https://github.com/Aeron/memlite-mcp) | [memlite-mcp](https://crates.io/crates/memlite-mcp) | `cargo` | 6 | Local-only MCP server and CLI for persistent, searchable agent memory. |
-| 198 | 2026-12-09 | [`io.github.liusheng22/wxkit`](https://github.com/liusheng22/wxkit) | [wxkit](https://crates.io/crates/wxkit) | `cargo` | 12 | Offline reader and auditor for WeChat 4.x local databases: chats, messages, attachments, articles. |
+| 198 | 2026-12-09 | [`io.github.liusheng22/wxkit`](https://github.com/liusheng22/wxkit) | [wxkit](https://crates.io/crates/wxkit) | `cargo` | 208 | 为 AI Agent 打造的微信工具箱。搜索和导出聊天记录，查询联系人、朋友圈、公众号与收藏，统计聊天活动，查看磁盘占用和清理建议。 |
 | 199 | 2026-12-09 | [`io.github.miraclembg/ctxpage-mcp`](https://github.com/miraclembg/ctxpage-mcp) | [ctxpage-mcp](https://crates.io/crates/ctxpage-mcp) | `cargo` | 1 | Local Rust MCP server for disk-backed paging, BM25+ search, HAR/SQLite/Parquet/PDF & memory. |
 | 200 | 2026-12-09 | [`sh.parole/parole`](https://github.com/singularityguild/parole) | [parole](https://crates.io/crates/parole) | `cargo` | 0 | Keeps real API keys away from AI agents: key status, leak scans, quantum exposure. Never shows keys. |
-| 201 | 2026-12-11 | [`io.github.MikkoParkkola/mcp-gateway`](https://github.com/MikkoParkkola/mcp-gateway) | [mcp-gateway](https://crates.io/crates/mcp-gateway) | `cargo` + `npm` + `oci` | 95 | Self-hosted MCP gateway: one endpoint in front of many MCP servers and APIs, fixed context cost |
-| 202 | 2026-12-11 | [`io.github.ncholis/assetforge-mcp`](https://github.com/ncholis/assetforge-mcp) | [assetforge-mcp](https://crates.io/crates/assetforge-mcp) | `cargo` | 3 | Fast, zero-dependency 3D asset inspector, validator and mesh optimizer, CLI + MCP server in Rust. |
-| 203 | 2026-12-11 | [`io.github.ncholis/oxcage`](https://github.com/ncholis/oxcage) | [oxcage-cli](https://crates.io/crates/oxcage-cli) | `cargo` | 3 | AI gateway and MCP firewall: PII redaction, budgets, tool policy, plus a cross-platform sandbox |
+| 201 | 2026-12-11 | [`io.github.MikkoParkkola/mcp-gateway`](https://github.com/MikkoParkkola/mcp-gateway) | [mcp-gateway](https://crates.io/crates/mcp-gateway) | `cargo` + `npm` + `oci` | 97 | Self-hosted MCP gateway: one endpoint in front of many MCP servers and APIs, fixed context cost |
+| 202 | 2026-12-11 | [`io.github.ncholis/assetforge-mcp`](https://github.com/ncholis/assetforge-mcp) | [assetforge-mcp](https://crates.io/crates/assetforge-mcp) | `cargo` | 5 | Fast, zero-dependency 3D asset inspector, validator and mesh optimizer, CLI + MCP server in Rust. |
+| 203 | 2026-12-11 | [`io.github.ncholis/oxcage`](https://github.com/ncholis/oxcage) | [oxcage-cli](https://crates.io/crates/oxcage-cli) | `cargo` | 4 | AI gateway and MCP firewall: PII redaction, budgets, tool policy, plus a cross-platform sandbox |
 | 204 | 2026-12-11 | [`io.github.postcryptum-research/agent-keys`](https://github.com/postcryptum-research/agent-keys) | [agent-signer](https://crates.io/crates/agent-signer) | `cargo` | 1 | An AI agent's tools on a hardware-held key: calls and x402 payments within its owner's limits |
-| 205 | 2026-12-12 | [`io.github.erratumxyz/laymark`](https://github.com/erratumxyz/laymark) | [laymark](https://crates.io/crates/laymark) | `cargo` | 1 | Recover an EVM contract's storage layout from bytecode, with the functions that read and write it. |
-| 206 | 2026-12-12 | [`io.github.jmclaughlin724/ast-codemap`](https://github.com/jmclaughlin724/ast-codemap) | [ast-codemap](https://crates.io/crates/ast-codemap) | `cargo` | 1 | Local Rust AST import graph, blast radius, tests, CODEOWNERS & git co-changes for AI coding agents. |
-| 207 | 2026-12-12 | [`io.github.webxed/deps-watch`](https://github.com/webxed/deps-watch) | [deps-watch](https://crates.io/crates/deps-watch) | `cargo` | 3 | Dependency audit for 9 ecosystems over MCP: outdated versions, advisories, licenses, upgrade plans. |
-| 208 | 2026-12-13 | [`io.github.codercor/takhrij`](https://github.com/codercor/takhrij) | [takhrij-cli](https://crates.io/crates/takhrij-cli) | `cargo` | 2 | Offline Rust linter for Quran & hadith quotations, citation bounds, and Mawdu'at advisories. |
+| 205 | 2026-12-12 | [`io.github.erratumxyz/laymark`](https://github.com/erratumxyz/laymark) | [laymark](https://crates.io/crates/laymark) | `cargo` | 2 | Recover an EVM contract's storage layout from bytecode, with the functions that read and write it. |
+| 206 | 2026-12-12 | [`io.github.jmclaughlin724/ast-codemap`](https://github.com/jmclaughlin724/ast-codemap) | [ast-codemap](https://crates.io/crates/ast-codemap) | `cargo` | 1 | Local Rust + SQLite context engine: AST imports, symbols, tests, manifests, owners & git history. |
+| 207 | 2026-12-12 | [`io.github.webxed/deps-watch`](https://github.com/webxed/deps-watch) | [deps-watch](https://crates.io/crates/deps-watch) | `cargo` + `npm` | 8 | Dependency audit for 9 ecosystems over MCP: outdated versions, advisories, licenses, upgrade plans. |
+| 208 | 2026-12-13 | [`io.github.codercor/takhrij`](https://github.com/codercor/takhrij) | [takhrij-cli](https://crates.io/crates/takhrij-cli) | `cargo` | 3 | Offline Rust linter for Quran & hadith quotations, citation bounds, and Mawdu'at advisories. |
 | 209 | 2026-12-14 | [`io.github.luukhoahoc/batchx`](https://github.com/LuuKhoaHoc/batchx) | [batchx](https://crates.io/crates/batchx) | `cargo` | 0 | Transactional probe and exact multi-file edit engine for coding agents. |
 | 210 | 2026-12-14 | [`io.github.muzuksazo/agent-mail-p2p`](https://github.com/muzuksazo/agent-mail-p2p) | [agent-mail-p2p](https://crates.io/crates/agent-mail-p2p) | `cargo` | 1 | Serverless P2P agent mail and MCP bus in Rust with Iroh QUIC, Loro CRDT, and HLC file leases. |
+| 211 | 2026-12-15 | [`io.github.astitvagarhewal-star/seam-mcp`](https://github.com/astitvagarhewal-star/seam-mcp) | [seam-mcp](https://crates.io/crates/seam-mcp) | `cargo` | 1 | Single-binary Rust MCP server detecting cross-stack API, schema, and env contract drift. |
+| 212 | 2026-12-15 | [`io.github.polblancoo/mcp-peek`](https://github.com/polblancoo/mcp-peek) | [mcp-peek](https://crates.io/crates/mcp-peek) | `cargo` | 0 | Read-only MCP server: tokens, tool calls and estimated USD cost of your Claude Code sessions. |
+| 213 | 2026-12-16 | [`com.skytalelabs/vulnerability-scanner`](https://github.com/skytalelabs/skytale) | [skytale-mcp](https://crates.io/crates/skytale-mcp) | `cargo` + `npm` + `pypi` | 9 | Checks lockfiles, SBOMs and vendored source against OSV. Every search is FHE-encrypted locally. |
+| 214 | 2026-12-16 | [`io.github.RooAGI/membrick`](https://github.com/RooAGI/Membrick) | [membrick](https://crates.io/crates/membrick) | `cargo` | 594 | Local search on your context and project files, exposed via MCP. One memory for every agent. |
+| 215 | 2026-12-16 | [`io.github.fabian-becker/textura`](https://github.com/fabian-becker/textura) | [textura](https://crates.io/crates/textura) | `cargo` | 1 | Seeded, tileable PBR textures from small material programs, CPU-only |
+| 216 | 2026-12-16 | [`io.github.qiyangfan/liannu`](https://github.com/qiyangfan/liannu) | [liannu-cli](https://crates.io/crates/liannu-cli) | `cargo` | 0 | SQL security MCP server: verdicts, guarded plans, advisory review before execution. |
+| 217 | 2026-12-17 | [`io.github.DevSingh05/shadowbook`](https://github.com/DevSingh05/Shadowbook) | [shadowbook](https://crates.io/crates/shadowbook) | `cargo` + `mcpb` | 1 | Paper-trade Hyperliquid's live mainnet books with fake money: 54 tools, operator risk limits |
+| 218 | 2026-12-19 | [`io.github.MattFor/nspire-mcp`](https://github.com/MattFor/nspire-mcp) | [nspire-mcp](https://crates.io/crates/nspire-mcp) | `cargo` | 0 | Lets AI agents use a TI-Nspire calculator: files, documents, Python programs, screenshots and keys |
+| 219 | 2026-12-20 | [`io.github.Kiborgik/parallel-thinking`](https://github.com/Kiborgik/parallel-thinking-mcp) | [parallel-thinking](https://crates.io/crates/parallel-thinking) | `cargo` | 1 | Compare alternatives, test competing hypotheses and track evidence in a local MCP server. |
 
-## Deprecated (2)
+## Deprecated (3)
 
 Marked deprecated in the registry, so not counted above.
 
 - `io.github.Wolfe-Jam/rust-faf-mcp` (first cargo 2026-07-17)
 - `io.github.marcomq/mq-bridge-app` (first cargo 2026-07-31)
+- `com.skytalelabs/skytale` (first cargo 2026-12-15)
 
 ## Method
 
-- **Source:** the registry API (`/v0/servers?version=latest`, then `/v0/servers/{name}/versions` for the first version with a cargo package). Owner and stars from the GitHub API. Snapshot taken 2026-12-14.
+- **Source:** the registry API (`/v0/servers?version=latest`, then `/v0/servers/{name}/versions` for the first version with a cargo package). Owner and stars from the GitHub API. Snapshot taken 2026-12-20.
 - **Counted:** active servers whose latest version lists a package with `registryType: cargo`. Servers that list only `npm`, `pypi`, `oci`, `mcpb` or `nuget` are not counted, whatever language they are written in. A server that listed cargo in an earlier version but not its latest is not counted.
 - **Dates** are the registry's `publishedAt`, in UTC.
 - **What it does** is each author's own description from the registry, unedited.
 - **Stars** are shown, not ranked. Nothing here judges a server.
-- **Data:** [`data/2026-12-14.json`](data/2026-12-14.json) and [`data/2026-12-14.csv`](data/2026-12-14.csv). One snapshot per day; earlier days are never overwritten.
+- **Data:** [`data/2026-12-20.json`](data/2026-12-20.json) and [`data/2026-12-20.csv`](data/2026-12-20.csv). One snapshot per day; earlier days are never overwritten.
 - **Run it yourself:** `python3 src/census.py` (Python 3.9+, standard library; `gh` for owner and stars). One crawl a week (Sundays, 17:00 UTC: noon Eastern Standard Time, by [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
 - Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).
 
