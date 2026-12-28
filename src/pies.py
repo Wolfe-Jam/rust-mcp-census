@@ -34,12 +34,27 @@ def _t(x, y, s, size, colour="#efefef", weight=400, anchor="start"):
             f'text-anchor="{anchor}">{s}</text>')
 
 
-def svg(snap):
-    """The chart as an SVG document. Stops on a package type it doesn't know, so none is dropped silently."""
-    P, T = snap["package_types"], snap["registry_servers"]
+def problem(snap):
+    """Why the chart can't be drawn from this snapshot, or "" if it can. A package type the chart doesn't
+    know, or counts that don't add up, stop the run: the chart is never drawn wrong or with a type dropped."""
+    P, T = snap.get("package_types") or {}, snap.get("registry_servers")
     unknown = set(P) - {k for k, *_ in KNOWN}
     if unknown:
-        raise SystemExit(f"pies.py: new package type(s) {sorted(unknown)}: add them to KNOWN with a colour")
+        return f"new package type(s) {sorted(unknown)}: add them to KNOWN in src/pies.py with a colour"
+    if type(T) is not int or T <= 0 or not P or any(type(v) is not int or v < 0 for v in P.values()) or sum(P.values()) <= 0:
+        return f"registry counts don't add up: {T} servers, package types {P}"
+    no = snap.get("registry_no_package", T - sum(P.values()))
+    if type(no) is not int or not 0 <= no < T:
+        return f"servers with no package ({no}) must be from 0 to below the {T} servers"
+    return ""
+
+
+def svg(snap):
+    """The chart as an SVG document. Stops (SystemExit) when problem() names one."""
+    why = problem(snap)
+    if why:
+        raise SystemExit(f"pies.py: {why}")
+    P, T = snap["package_types"], snap["registry_servers"]
     S = sum(P.values())
     exact = "registry_no_package" in snap
     no = snap["registry_no_package"] if exact else T - S
@@ -49,8 +64,12 @@ def svg(snap):
     e = _pt(290, 480, 210, 2 * math.pi * listed / T)
     o += f'<path d="M290,270L800,270M{e[0]:.1f},{e[1]:.1f}L800,690" stroke="#5a5a5a" stroke-width="2"/>'
     o += _t(80, 214, "All servers", 28, weight=600) + _pie(290, 480, 210, [(listed, "#7a7a7a"), (no, "#383838")])
-    o += (_t(395, 425, f"{listed / T:.0%}", 46, weight=700, anchor="middle") + _t(395, 458, "list a package", 21, anchor="middle")
-          + _t(205, 530, f"{no / T:.0%}", 46, weight=700, anchor="middle") + _t(205, 563, "no package", 21, anchor="middle"))
+    # Each label sits at the middle of its own wedge, so it stays on it whatever the split.
+    for share, label, mid in [(listed / T, "list a package", math.pi * listed / T),
+                              (no / T, "no package", 2 * math.pi * listed / T + math.pi * no / T)]:
+        x, y = _pt(290, 480, 120, mid)
+        o += (_t(round(x), round(y) - 4, f"{share:.0%}", 46, weight=700, anchor="middle")
+              + _t(round(x), round(y) + 29, label, 21, anchor="middle"))
     o += _t(590, 214, "The packages, by type", 28, weight=600) + _pie(800, 480, 210, [(P.get(k, 0), c) for k, _, _, c in KNOWN])
     y = 318
     for k, name, label, colour in KNOWN:

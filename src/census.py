@@ -3,7 +3,7 @@
 
 Usage:
     python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md and the registry chart
-    python3 src/census.py --readme   # rebuild README.md from the snapshots already in data/
+    python3 src/census.py --readme   # rebuild README.md and the registry chart from the newest snapshot in data/
     python3 src/census.py --check    # check the newest snapshot's shape (CI)
 
 Public data only: the MCP Registry API (registry.modelcontextprotocol.io) and, for owner, stars and
@@ -316,6 +316,9 @@ def main():
         snap = json.loads(sorted(DATA.glob("*.json"))[-1].read_text())
     else:
         snap = collect()
+        why = pies.problem(snap)
+        if why:  # before save(): a stopped run leaves nothing to commit
+            sys.exit(f"census: {why}")
         save(snap)
     readme(snap)
     print(f"{snap['date']}: {len(snap['servers'])} cargo servers of {snap['registry_servers']}")

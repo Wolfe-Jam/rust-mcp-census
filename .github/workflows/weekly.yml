@@ -19,7 +19,9 @@ jobs:
       - name: Count
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 src/census.py | tee summary.txt
+        run: |
+          set -o pipefail  # a stopped count fails this step, not just tee
+          python3 src/census.py | tee summary.txt
       - name: Open a PR
         env:
           GH_TOKEN: ${{ github.token }}

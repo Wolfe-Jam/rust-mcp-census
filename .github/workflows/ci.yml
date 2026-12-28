@@ -67,4 +67,6 @@ jobs:
       - name: README matches the newest snapshot
         run: |
           python3 src/census.py --readme
-          git diff --exit-code README.md registry-pies.svg
+          python3 -c 'import json, pathlib, sys; sys.path.insert(0, "src"); import pies; why = pies.problem(json.loads(sorted(pathlib.Path("data").glob("*.json"))[-1].read_text())); sys.exit(why or 0)'
+          test -f registry-pies.svg
+          test -z "$(git status --porcelain -- README.md registry-pies.svg)"
