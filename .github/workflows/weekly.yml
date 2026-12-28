@@ -19,20 +19,22 @@ jobs:
       - name: Count
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 src/census.py | tee summary.txt
+        run: |
+          set -o pipefail  # a stopped count fails this step, not just tee
+          python3 src/census.py | tee summary.txt
       - name: Open a PR
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           date=$(date -u +%F)
-          if [ -z "$(git status --porcelain -- README.md data/)" ]; then
+          if [ -z "$(git status --porcelain -- README.md registry-pies.svg data/)" ]; then
             echo "No change since the last snapshot."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "census/$date"
-          git add README.md data/
+          git add README.md registry-pies.svg data/
           git commit -m "Census: $date"
           git push -f origin "census/$date"
           # Then on the PR: "Approve workflows to run" (its required checks,
