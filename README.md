@@ -365,7 +365,7 @@ Marked deprecated in the registry, so not counted above.
 - **Dates** are the registry's `publishedAt`, in UTC.
 - **What it does** is each author's own description from the registry, unedited.
 - **Stars** are shown, not ranked. Nothing here judges a server.
-- **Data:** [`data/2026-12-27.json`](data/2026-12-27.json) and [`data/2026-12-27.csv`](data/2026-12-27.csv). One snapshot per day; earlier days are never overwritten.
+- **Data:** [`data/2026-12-27.json`](data/2026-12-27.json) and [`data/2026-12-27.csv`](data/2026-12-27.csv). One snapshot per day; earlier days are never overwritten. The newest is always at [`latest.json`](https://raw.githubusercontent.com/Wolfe-Jam/rust-mcp-census/main/latest.json).
 - **Run it yourself:** `python3 src/census.py` (Python 3.9+, standard library; `gh` for owner and stars). One crawl a week, on Sundays (started by hand through [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.
 - Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).
 

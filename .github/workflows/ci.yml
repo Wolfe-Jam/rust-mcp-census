@@ -55,7 +55,7 @@ jobs:
 
   snapshot:
     # The newest snapshot has one shape (the same fields on every row, the repo facts typed), and the
-    # README and registry chart are what census.py builds from it.
+    # README, registry chart and latest.json are what census.py builds from it.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -67,6 +67,6 @@ jobs:
       - name: README matches the newest snapshot
         run: |
           python3 src/census.py --readme
-          python3 -c 'import json, pathlib, sys; sys.path.insert(0, "src"); import pies; why = pies.problem(json.loads(sorted(pathlib.Path("data").glob("*.json"))[-1].read_text())); sys.exit(why or 0)'
-          test -f registry-pies.svg
-          test -z "$(git status --porcelain -- README.md registry-pies.svg)"
+          python3 -c 'import json, pathlib, sys; sys.path.insert(0, "src"); import pies; why = pies.problem(json.loads(sorted(pathlib.Path("data").glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))[-1].read_text())); sys.exit(why or 0)'
+          test -f registry-pies.svg && test -f latest.json
+          test -z "$(git status --porcelain -- README.md registry-pies.svg latest.json)"
