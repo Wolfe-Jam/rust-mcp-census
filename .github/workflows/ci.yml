@@ -55,7 +55,7 @@ jobs:
 
   snapshot:
     # The newest snapshot has one shape (the same fields on every row, the repo facts typed), and the
-    # README is what census.py builds from it.
+    # README and registry chart are what census.py builds from it.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -67,4 +67,4 @@ jobs:
       - name: README matches the newest snapshot
         run: |
           python3 src/census.py --readme
-          git diff --exit-code README.md
+          git diff --exit-code README.md registry-pies.svg

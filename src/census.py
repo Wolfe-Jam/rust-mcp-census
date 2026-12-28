@@ -2,7 +2,7 @@
 """The Rust MCP Census: every server in the official MCP Registry that ships a cargo (crates.io) package.
 
 Usage:
-    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md
+    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md and the registry chart
     python3 src/census.py --readme   # rebuild README.md from the snapshots already in data/
     python3 src/census.py --check    # check the newest snapshot's shape (CI)
 
@@ -22,6 +22,8 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+
+import pies
 
 REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers"
 OFFICIAL = "io.modelcontextprotocol.registry/official"
@@ -123,13 +125,14 @@ def transport_type(package):
 
 
 def collect():
-    total, active, types, rows = 0, 0, collections.Counter(), []
+    total, active, no_package, types, rows = 0, 0, 0, collections.Counter(), []
     for s in latest_servers():
         total += 1
         srv = s["server"]
         status = s.get("_meta", {}).get(OFFICIAL, {}).get("status", "")
         active += status == "active"
         t = package_types(srv)
+        no_package += not t
         for x in t:
             types[x] += 1
         if "cargo" not in t:
@@ -147,6 +150,7 @@ def collect():
         })
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
     return {"date": datetime.date.today().isoformat(), "registry_servers": total, "registry_active": active,
+            "registry_no_package": no_package,
             "package_types": dict(types.most_common()), "cargo_live": CARGO_LIVE, "servers": rows}
 
 
@@ -217,6 +221,8 @@ def readme(snap):
            + (f", {elsewhere} elsewhere." if elsewhere else "."),
            f"- Cargo has been accepted in production since registry v1.8.0 ({snap['cargo_live']}). The first cargo server arrived on {first}; the latest on {last} ({days} days).",
            f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",
+           "## The whole registry", "", "Every server in the registry, Rust or not, by the package types it lists. Redrawn from each week's count.", "",
+           "![What's in the MCP Registry: servers that list a package, and the packages by type](registry-pies.svg)", "",
            "## By week", "", "Weeks run Sunday to Saturday.", "", "| Week of | New | Total |", "|---|---|---|"]
     total = 0
     for w in sorted(by_week):
@@ -255,6 +261,7 @@ def readme(snap):
             "- Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).", "",
             "## Background", "",
             "[An MCP Story about Rust](https://wolfejam.dev/blog/rust-mcp-story): how cargo got into the registry.", ""]
+    (ROOT / "registry-pies.svg").write_text(pies.svg(snap))
     (ROOT / "README.md").write_text("\n".join(out))
 
 

@@ -9,6 +9,12 @@ Every server in the official [MCP Registry](https://registry.modelcontextprotoco
 - Cargo has been accepted in production since registry v1.8.0 (2026-07-13). The first cargo server arrived on 2026-07-13; the latest on 2026-12-27 (167 days).
 - **+22** new last week (2026-12-20 to 2026-12-26).
 
+## The whole registry
+
+Every server in the registry, Rust or not, by the package types it lists. Redrawn from each week's count.
+
+![What's in the MCP Registry: servers that list a package, and the packages by type](registry-pies.svg)
+
 ## By week
 
 Weeks run Sunday to Saturday.
