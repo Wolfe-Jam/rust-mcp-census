@@ -2,8 +2,8 @@
 """The Rust MCP Census: every server in the official MCP Registry that ships a cargo (crates.io) package.
 
 Usage:
-    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md and the registry chart
-    python3 src/census.py --readme   # rebuild README.md and the registry chart from the newest snapshot in data/
+    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md, the registry chart and latest.json
+    python3 src/census.py --readme   # rebuild README.md, the registry chart and latest.json from the newest snapshot in data/
     python3 src/census.py --check    # check the newest snapshot's shape (CI)
 
 Public data only: the MCP Registry API (registry.modelcontextprotocol.io) and, for owner, stars and
@@ -154,6 +154,11 @@ def collect():
             "package_types": dict(types.most_common()), "cargo_live": CARGO_LIVE, "servers": rows}
 
 
+def newest():
+    """The newest dated snapshot in data/ (never latest.json, which lives at the repo root)."""
+    return sorted(DATA.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))[-1]
+
+
 def save(snap):
     DATA.mkdir(exist_ok=True)
     (DATA / f"{snap['date']}.json").write_text(json.dumps(snap, indent=1, ensure_ascii=False) + "\n")
@@ -256,12 +261,14 @@ def readme(snap):
             "- **Dates** are the registry's `publishedAt`, in UTC.",
             "- **What it does** is each author's own description from the registry, unedited.",
             "- **Stars** are shown, not ranked. Nothing here judges a server.",
-            f"- **Data:** [`data/{snap['date']}.json`](data/{snap['date']}.json) and [`data/{snap['date']}.csv`](data/{snap['date']}.csv). One snapshot per day; earlier days are never overwritten.",
+            f"- **Data:** [`data/{snap['date']}.json`](data/{snap['date']}.json) and [`data/{snap['date']}.csv`](data/{snap['date']}.csv). One snapshot per day; earlier days are never overwritten. The newest is always at [`latest.json`](https://raw.githubusercontent.com/Wolfe-Jam/rust-mcp-census/main/latest.json).",
             "- **Run it yourself:** `python3 src/census.py` (Python 3.9+, standard library; `gh` for owner and stars). One crawl a week, on Sundays (started by hand through [a GitHub Action](.github/workflows/weekly.yml)), with the User-Agent `rust-mcp-census`.",
             "- Cargo support in the registry: [modelcontextprotocol/registry#1207](https://github.com/modelcontextprotocol/registry/pull/1207).", "",
             "## Background", "",
             "[An MCP Story about Rust](https://wolfejam.dev/blog/rust-mcp-story): how cargo got into the registry.", ""]
     (ROOT / "registry-pies.svg").write_text(pies.svg(snap))
+    # One fixed link to the newest count: the same snapshot as data/<date>.json.
+    (ROOT / "latest.json").write_text(json.dumps(snap, indent=1, ensure_ascii=False) + "\n")
     (ROOT / "README.md").write_text("\n".join(out))
 
 
@@ -309,11 +316,11 @@ def check(snap):
 
 def main():
     if "--check" in sys.argv:
-        problems = check(json.loads(sorted(DATA.glob("*.json"))[-1].read_text()))
+        problems = check(json.loads(newest().read_text()))
         print("\n".join(problems) or "snapshot shape ok")
         sys.exit(1 if problems else 0)
     if "--readme" in sys.argv:
-        snap = json.loads(sorted(DATA.glob("*.json"))[-1].read_text())
+        snap = json.loads(newest().read_text())
     else:
         snap = collect()
         why = pies.problem(snap)
