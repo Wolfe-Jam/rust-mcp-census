@@ -2,7 +2,7 @@
 """The Rust MCP Census: every server in the official MCP Registry that ships a cargo (crates.io) package.
 
 Usage:
-    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md and the registry chart
+    python3 src/census.py            # collect today's snapshot into data/, then rebuild README.md, the registry chart and latest.json
     python3 src/census.py --readme   # rebuild README.md, the registry chart and latest.json from the newest snapshot in data/
     python3 src/census.py --check    # check the newest snapshot's shape (CI)
 
