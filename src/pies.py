@@ -46,6 +46,10 @@ def problem(snap):
     no = snap.get("registry_no_package", T - sum(P.values()))
     if type(no) is not int or not 0 <= no < T:
         return f"servers with no package ({no}) must be from 0 to below the {T} servers"
+    by = snap.get("registry_no_package_by")
+    if by is not None and (type(by) is not dict or set(by) != {"remote", "website", "neither"}
+                           or any(type(v) is not int or v < 0 for v in by.values()) or sum(by.values()) != no):
+        return f"the no-package split {by} must be remote, website and neither, adding up to {no}"
     return ""
 
 

@@ -126,6 +126,7 @@ def transport_type(package):
 
 def collect():
     total, active, no_package, types, rows = 0, 0, 0, collections.Counter(), []
+    no_package_by = {"remote": 0, "website": 0, "neither": 0}
     for s in latest_servers():
         total += 1
         srv = s["server"]
@@ -133,6 +134,8 @@ def collect():
         active += status == "active"
         t = package_types(srv)
         no_package += not t
+        if not t:  # what a listing with no package offers instead; a remote URL counts first
+            no_package_by["remote" if srv.get("remotes") else "website" if (srv.get("websiteUrl") or "").strip() else "neither"] += 1
         for x in t:
             types[x] += 1
         if "cargo" not in t:
@@ -150,7 +153,7 @@ def collect():
         })
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
     return {"date": datetime.date.today().isoformat(), "registry_servers": total, "registry_active": active,
-            "registry_no_package": no_package,
+            "registry_no_package": no_package, "registry_no_package_by": no_package_by,
             "package_types": dict(types.most_common()), "cargo_live": CARGO_LIVE, "servers": rows}
 
 
@@ -180,6 +183,17 @@ def week_start(date):
 
 def pkgs(packages):
     return " + ".join(f"`{x}`" for x in packages.split("+"))
+
+
+def no_package_line(snap):
+    """The README line splitting the servers with no package by what they list instead. Snapshots from
+    before 2027-01 don't have the split: no line."""
+    by = snap.get("registry_no_package_by")
+    if not by:
+        return []
+    return [f"Of the {snap['registry_no_package']:,} servers with no package, **{by['remote']:,}** list a remote URL to connect to, "
+            f"**{by['website']:,}** only a website, and **{by['neither']:,}** neither. "
+            "A new listing must now have a package, a remote URL or a website.", ""]
 
 
 def readme(snap):
@@ -228,6 +242,7 @@ def readme(snap):
            f"- **+{sum(in_week(r) for r in rows)}** new last week ({last_start} to {last_end}).", "",
            "## The whole registry", "", "Every server in the registry, Rust or not, by the package types it lists. Redrawn from each week's count.", "",
            "![What's in the MCP Registry: servers that list a package, and the packages by type](registry-pies.svg)", "",
+           *no_package_line(snap),
            "## By week", "", "Weeks run Sunday to Saturday.", "", "| Week of | New | Total |", "|---|---|---|"]
     total = 0
     for w in sorted(by_week):
