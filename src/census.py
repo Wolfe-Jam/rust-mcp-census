@@ -126,7 +126,7 @@ def transport_type(package):
 
 def collect():
     total, active, no_package, types, rows = 0, 0, 0, collections.Counter(), []
-    no_package_by = {"remote": 0, "website": 0, "neither": 0}
+    no_package_by, neither_deprecated = {"remote": 0, "website": 0, "neither": 0}, 0
     for s in latest_servers():
         total += 1
         srv = s["server"]
@@ -135,7 +135,9 @@ def collect():
         t = package_types(srv)
         no_package += not t
         if not t:  # what a listing with no package offers instead; a remote URL counts first
-            no_package_by["remote" if srv.get("remotes") else "website" if (srv.get("websiteUrl") or "").strip() else "neither"] += 1
+            kind = "remote" if srv.get("remotes") else "website" if (srv.get("websiteUrl") or "").strip() else "neither"
+            no_package_by[kind] += 1
+            neither_deprecated += kind == "neither" and status == "deprecated"
         for x in t:
             types[x] += 1
         if "cargo" not in t:
@@ -154,6 +156,7 @@ def collect():
     rows.sort(key=lambda r: (r["first_cargo"], r["name"]))
     return {"date": datetime.date.today().isoformat(), "registry_servers": total, "registry_active": active,
             "registry_no_package": no_package, "registry_no_package_by": no_package_by,
+            "registry_no_package_neither_deprecated": neither_deprecated,
             "package_types": dict(types.most_common()), "cargo_live": CARGO_LIVE, "servers": rows}
 
 
@@ -186,14 +189,18 @@ def pkgs(packages):
 
 
 def no_package_line(snap):
-    """The README line splitting the servers with no package by what they list instead. Snapshots from
-    before 2027-01 don't have the split: no line."""
+    """The README line splitting the servers with no package by what they list instead. Snapshots before
+    pies.SPLIT_FROM may not have the split: then no line."""
     by = snap.get("registry_no_package_by")
     if not by:
         return []
+    neither = f"**{by['neither']:,}** neither"
+    if by["neither"] and snap.get("registry_no_package_neither_deprecated") == by["neither"]:
+        neither += " (all deprecated)"
     return [f"Of the {snap['registry_no_package']:,} servers with no package, **{by['remote']:,}** list a remote URL to connect to, "
-            f"**{by['website']:,}** only a website, and **{by['neither']:,}** neither. "
-            "A new listing must now have a package, a remote URL or a website.", ""]
+            f"**{by['website']:,}** only a website, and {neither}. The registry's "
+            "[requirements](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/official-registry-requirements.md) "
+            "ask a listing for a package, a remote URL or a website.", ""]
 
 
 def readme(snap):

@@ -34,6 +34,9 @@ def _t(x, y, s, size, colour="#efefef", weight=400, anchor="start"):
             f'text-anchor="{anchor}">{s}</text>')
 
 
+SPLIT_FROM = "2027-01-03"  # the first weekly count that splits the servers with no package
+
+
 def problem(snap):
     """Why the chart can't be drawn from this snapshot, or "" if it can. A package type the chart doesn't
     know, or counts that don't add up, stop the run: the chart is never drawn wrong or with a type dropped."""
@@ -47,6 +50,13 @@ def problem(snap):
     if type(no) is not int or not 0 <= no < T:
         return f"servers with no package ({no}) must be from 0 to below the {T} servers"
     by = snap.get("registry_no_package_by")
+    if by is None and snap.get("date", "") >= SPLIT_FROM:
+        return f"from {SPLIT_FROM} a snapshot must split the servers with no package (registry_no_package_by)"
+    if by is not None and "registry_no_package" not in snap:
+        return "a snapshot with the no-package split must also have registry_no_package"
+    nd = snap.get("registry_no_package_neither_deprecated")
+    if by is not None and type(by) is dict and nd is not None and (type(nd) is not int or not 0 <= nd <= by.get("neither", -1)):
+        return f"deprecated servers listing neither ({nd}) must be from 0 to the {by.get('neither')} listing neither"
     if by is not None and (type(by) is not dict or set(by) != {"remote", "website", "neither"}
                            or any(type(v) is not int or v < 0 for v in by.values()) or sum(by.values()) != no):
         return f"the no-package split {by} must be remote, website and neither, adding up to {no}"
